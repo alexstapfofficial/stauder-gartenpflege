@@ -101,9 +101,6 @@ Bereits als Kind war ich lieber im Garten als vor dem Fernseher. Heute mache ich
 
 Ich arbeite mit modernen Werkzeugen – das Handwerk bleibt persönlich, die Umsetzung wird schneller. Du hast immer denselben Ansprechpartner, dieselbe Handschrift – vom ersten Anruf bis zum letzten Laubsack.
 
-#signature
-Fabian
-
 ::
 
 ::process-section
@@ -118,7 +115,7 @@ Keine Formulare mit zwanzig Feldern. Einmal melden, kurz vorbeischauen, los geht
 
 #steps
   ::process-section-item{number="01" title="Melden"}
-  Ruf an, schreib WhatsApp oder Mail. Sag kurz, was du brauchst – ich antworte meist noch am selben Tag.
+  Schreib mir per WhatsApp - Sag kurz was du brauchst und wo dein Garten ist. Ich melde mich dann bei dir zur Vereinbarung eines Besichtigungstermins.
   ::
 
   ::process-section-item{number="02" title="Vorbeischauen"}
@@ -145,7 +142,16 @@ Ein paar *Vorher & Nachher.*
 Bilder sagen mehr. Hier ein Auszug aus meinen letzten Projekten – ziehst mit dem Slider von links nach rechts.
 
 #items
-  ::gallery-section-item{title="Garten komplett" location="Hanau" beforeSrc="/img/gallery/Hanau_vorher.webp" afterSrc="/img/gallery/Hanau_nachher.webp" beforeAlt="Garten vor der Erneuerung in Friedrichsdorf" afterAlt="Garten nach der Erneuerung in Friedrichsdorf"}
+  ::gallery-section-item{title="Garten komplett" location="Hanau" beforeSrc="/img/gallery/Hanau_nachher.webp" afterSrc="/img/gallery/Hanau_vorher.webp" beforeAlt="Garten vor der Erneuerung in Hanau" afterAlt="Garten nach der Erneuerung in Hanau"}
+  ::
+
+  ::gallery-section-item{title="Pflaster gereinigt" beforeSrc="/img/gallery/vor_pflaster.webp" afterSrc="/img/gallery/nach_pflaster.webp" beforeAlt="Hofeinfahrt mit vermoostem, von Unkraut durchwachsenem Pflaster vor der Reinigung" afterAlt="Dieselbe Hofeinfahrt nach der Pflasterreinigung mit sauberen, wieder rötlichen Steinen"}
+  ::
+
+  ::gallery-section-item{title="Rollrasen verlegt" beforeSrc="/img/gallery/vor_rollrasen.webp" afterSrc="/img/gallery/nach_rollrasen.webp" beforeAlt="Lückenhafter Rasen mit kahlen Stellen und Unkraut vor der Erneuerung" afterAlt="Derselbe Garten mit frisch verlegtem, dichtem Rollrasen und angelegtem Beet"}
+  ::
+
+  ::gallery-section-item{title="Beet freigeräumt" beforeSrc="/img/gallery/vor_unkraut.webp" afterSrc="/img/gallery/nach_unkraut.webp" beforeAlt="Zugewucherter Gartenbereich am Gartenhaus mit wild wachsendem Unkraut" afterAlt="Derselbe Gartenbereich nach der Unkrautentfernung mit freigelegten Wegplatten und sauberen Beeten"}
   ::
 ::
 

@@ -1,12 +1,14 @@
 <script setup lang="ts">
-defineProps<{
+withDefaults(defineProps<{
   title: string
-  location: string
+  location?: string
   beforeSrc: string
   afterSrc: string
   beforeAlt: string
   afterAlt: string
-}>()
+}>(), {
+  location: ''
+})
 
 const sliderValue = ref(50)
 
@@ -37,35 +39,34 @@ function startDrag(e: MouseEvent | TouchEvent) {
 <template>
   <div
     data-gallery-item
-    class="group relative rounded-xl overflow-hidden select-none bg-line"
-    style="aspect-ratio: 4/3;"
+    class="group relative aspect-4/5 rounded-xl overflow-hidden select-none bg-line"
   >
-    <!-- Before image -->
+    <!-- After image: base layer, visible right of the divider ("Nachher" label) -->
     <NuxtImg
-      :src="beforeSrc"
-      :alt="beforeAlt"
+      :src="afterSrc"
+      :alt="afterAlt"
       format="webp"
       quality="70"
       width="800"
-      height="600"
-      sizes="100vw lg:660px"
+      height="1000"
+      sizes="100vw sm:50vw lg:532px"
       class="absolute inset-0 w-full h-full object-cover"
       loading="lazy"
     />
 
-    <!-- After image (clipped) -->
+    <!-- Before image: clipped to the left of the divider ("Vorher" label) -->
     <div
       class="absolute inset-0 overflow-hidden"
       :style="{ clipPath: `inset(0 ${100 - sliderValue}% 0 0)` }"
     >
       <NuxtImg
-        :src="afterSrc"
-        :alt="afterAlt"
+        :src="beforeSrc"
+        :alt="beforeAlt"
         format="webp"
         quality="70"
         width="800"
-        height="600"
-        sizes="100vw lg:660px"
+        height="1000"
+        sizes="100vw sm:50vw lg:532px"
         class="absolute inset-0 w-full h-full object-cover"
         loading="lazy"
       />
@@ -101,7 +102,7 @@ function startDrag(e: MouseEvent | TouchEvent) {
       style="background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 80%, transparent) 0%, transparent 100%);"
     >
       <p class="text-sm font-semibold font-display text-accent-ink">{{ title }}</p>
-      <p class="text-xs text-accent-ink/70">{{ location }}</p>
+      <p v-if="location" class="text-xs text-accent-ink/70">{{ location }}</p>
     </div>
   </div>
 </template>

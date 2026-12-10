@@ -8,13 +8,14 @@
 <template>
   <section id="ueber-mich" class="py-20 lg:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-center">
+      <!-- Equal-height columns: the portrait stretches to the text height on desktop -->
+      <div class="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-stretch">
 
         <!-- Left: portrait -->
         <div class="relative">
-          <div class="relative mx-auto lg:mx-0 max-w-sm">
+          <div class="relative mx-auto lg:mx-0 max-w-sm lg:h-full">
             <!-- Organic pill portrait -->
-            <div class="w-full aspect-4/5 overflow-hidden bg-line rounded-[200px_200px_24px_200px] shadow-md">
+            <div class="w-full aspect-4/5 lg:aspect-auto lg:h-full lg:min-h-100 overflow-hidden bg-line rounded-[200px_200px_24px_200px] shadow-md">
               <NuxtImg
                 src="/img/fabian.webp"
                 alt="Fabian Stauder"
@@ -33,14 +34,9 @@
               <img src="/img/logo.svg" alt="" class="w-full h-full object-contain" aria-hidden="true" loading="lazy" />
             </div>
           </div>
-
-          <!-- Facts slot -->
-          <div class="grid grid-cols-3 gap-px mt-10 rounded-xl overflow-hidden border border-line">
-            <slot name="facts" />
-          </div>
         </div>
 
-        <!-- Right: text -->
+        <!-- Right: text defines the row height; the portrait follows it -->
         <div class="flex flex-col">
           <span class="eyebrow mb-5"><slot name="eyebrow" /></span>
 
@@ -54,16 +50,8 @@
             </div>
           </blockquote>
 
-          <div class="space-y-4 mb-10 text-[17px] leading-relaxed text-ink-soft">
+          <div class="space-y-4 text-[17px] leading-relaxed text-ink-soft">
             <slot name="content" />
-          </div>
-
-          <!-- Signature -->
-          <div class="flex items-end gap-4">
-            <span class="font-signature text-5xl italic text-accent -rotate-3 inline-block leading-none">
-              <slot name="signature" />
-            </span>
-            <div class="flex-1 h-px bg-line mb-2" />
           </div>
         </div>
 

@@ -33,26 +33,11 @@
         </div>
       </div>
 
-      <!-- Gallery grid: 12-col, alternating 7+5 / 5+7 -->
-      <div class="gallery-grid grid grid-cols-12 gap-5">
+      <!-- Gallery grid: uniform tiles so every before/after frame gets the same crop -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
         <slot name="items" />
       </div>
 
     </div>
   </section>
 </template>
-
-<style scoped>
-/* Mobile: full width */
-.gallery-grid :deep(> *) {
-  grid-column: span 12;
-}
-
-/* Desktop: alternating 7+5 / 5+7 */
-@media (min-width: 1024px) {
-  .gallery-grid :deep(> *:nth-child(4n+1)) { grid-column: span 7; }
-  .gallery-grid :deep(> *:nth-child(4n+2)) { grid-column: span 5; }
-  .gallery-grid :deep(> *:nth-child(4n+3)) { grid-column: span 5; }
-  .gallery-grid :deep(> *:nth-child(4n+4)) { grid-column: span 7; }
-}
-</style>

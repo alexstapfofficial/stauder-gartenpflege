@@ -15,7 +15,7 @@ withDefaults(defineProps<{
     <div class="flex items-center grow-0 gap-2.5">
       <span
         class="text-xs font-medium"
-        :class="isBase ? 'font-display text-accent-ink' : 'text-ink'"
+        :class="isBase ? 'text-accent-ink' : 'text-ink'"
       >
         {{ name }}
       </span>

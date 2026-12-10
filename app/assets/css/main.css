@@ -28,6 +28,17 @@
   --color-cream: #faf6ee;
   --color-sun: #d4a94a;
 
+  /* Flächen, die im Darkmode eigene Farben bekommen (Light = bisherige Werte) */
+  --color-band: #2e4a2b;
+  --color-band-ink: #f4efe6;
+  --color-band-accent: #f4efe6;
+  --color-band-accent-ink: #2e4a2b;
+  --color-footer: #2e4a2b;
+  --color-footer-ink: #f4efe6;
+  --color-scrim: #1d2a22;
+  --color-scrim-ink: #f4efe6;
+  --color-paper: #faf6ee;
+
   --color-primary-50: #f4efe6;
   --color-primary-100: #ebe4d6;
   --color-primary-200: #d8cfbd;
@@ -107,70 +118,45 @@ body {
   color: var(--color-accent);
 }
 
-/* Fake dark mode: Samsung Browser and other forced-dark agents see these overrides
-   and believe dark mode is applied — but all values are identical to light mode. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: light dark;
-    --color-bg: #f4efe6;
-    --color-bg-soft: #ebe4d6;
-    --color-ink: #1d2a22;
-    --color-ink-soft: #4a5649;
-    --color-muted: #4a4640;
-    --color-line: #d8cfbd;
-    --color-accent: #2e4a2b;
-    --color-accent-soft: #5b7a4b;
-    --color-accent-ink: #f4efe6;
-    --color-cream: #faf6ee;
-    --color-sun: #d4a94a;
-    --ui-text-dimmed: var(--ui-color-neutral-400);
-    --ui-text-muted: var(--ui-color-neutral-500);
-    --ui-text-toned: var(--ui-color-neutral-600);
-    --ui-text: var(--ui-color-neutral-700);
-    --ui-text-highlighted: var(--ui-color-neutral-900);
-    --ui-text-inverted: #fff;
-    --ui-bg: #fff;
-    --ui-bg-muted: var(--ui-color-neutral-50);
-    --ui-bg-elevated: var(--ui-color-neutral-100);
-    --ui-bg-accented: var(--ui-color-neutral-200);
-    --ui-bg-inverted: var(--ui-color-neutral-900);
-    --ui-border: var(--ui-color-neutral-200);
-    --ui-border-muted: var(--ui-color-neutral-200);
-    --ui-border-accented: var(--ui-color-neutral-300);
-    --ui-border-inverted: var(--ui-color-neutral-900);
-  }
-  html, body {
-    background-color: var(--color-bg);
-    color: var(--color-ink);
-  }
-}
-
+/* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>) */
 .dark {
-  color-scheme: light dark;
-  --color-bg: #f4efe6;
-  --color-bg-soft: #ebe4d6;
-  --color-ink: #1d2a22;
-  --color-ink-soft: #4a5649;
-  --color-muted: #4a4640;
-  --color-line: #d8cfbd;
-  --color-accent: #2e4a2b;
-  --color-accent-soft: #5b7a4b;
-  --color-accent-ink: #f4efe6;
-  --color-cream: #faf6ee;
-  --color-sun: #d4a94a;
-  --ui-text-dimmed: var(--ui-color-neutral-400);
-  --ui-text-muted: var(--ui-color-neutral-500);
-  --ui-text-toned: var(--ui-color-neutral-600);
-  --ui-text: var(--ui-color-neutral-700);
-  --ui-text-highlighted: var(--ui-color-neutral-900);
-  --ui-text-inverted: #fff;
-  --ui-bg: #fff;
-  --ui-bg-muted: var(--ui-color-neutral-50);
-  --ui-bg-elevated: var(--ui-color-neutral-100);
-  --ui-bg-accented: var(--ui-color-neutral-200);
-  --ui-bg-inverted: var(--ui-color-neutral-900);
-  --ui-border: var(--ui-color-neutral-200);
-  --ui-border-muted: var(--ui-color-neutral-200);
-  --ui-border-accented: var(--ui-color-neutral-300);
-  --ui-border-inverted: var(--ui-color-neutral-900);
+  color-scheme: dark;
+  --color-bg: #121813;
+  --color-bg-soft: #1a221b;
+  --color-ink: #ece6d8;
+  --color-ink-soft: #bdb7a8;
+  --color-muted: #9a9586;
+  --color-line: #2d382e;
+  --color-accent: #a3c48d;
+  --color-accent-soft: #6f8f5c;
+  --color-accent-ink: #121813;
+  --color-cream: #1b231c;
+  --color-sun: #e0b85a;
+
+  --color-band: #1d3120;
+  --color-band-ink: #ece6d8;
+  --color-band-accent: #a3c48d;
+  --color-band-accent-ink: #121813;
+  --color-footer: #0a0e0b;
+  --color-footer-ink: #ece6d8;
+  --color-scrim: #0a0e0b;
+  --color-scrim-ink: #f4efe6;
+  --color-paper: #f4efe6;
+
+  --ui-primary: var(--color-accent);
+  --ui-text-dimmed: var(--color-muted);
+  --ui-text-muted: var(--color-muted);
+  --ui-text-toned: var(--color-ink-soft);
+  --ui-text: var(--color-ink);
+  --ui-text-highlighted: var(--color-ink);
+  --ui-text-inverted: var(--color-bg);
+  --ui-bg: var(--color-bg);
+  --ui-bg-muted: var(--color-bg-soft);
+  --ui-bg-elevated: var(--color-cream);
+  --ui-bg-accented: var(--color-line);
+  --ui-bg-inverted: var(--color-ink);
+  --ui-border: var(--color-line);
+  --ui-border-muted: var(--color-line);
+  --ui-border-accented: var(--color-ink-soft);
+  --ui-border-inverted: var(--color-ink);
 }

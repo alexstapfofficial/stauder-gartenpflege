@@ -86,7 +86,7 @@ function startDrag(e: MouseEvent | TouchEvent) {
 
     <!-- Labels -->
     <div class="absolute top-3 left-3 z-10">
-      <span class="text-xs font-medium px-2 py-1 rounded-md bg-ink/80 text-accent-ink">
+      <span class="text-xs font-medium px-2 py-1 rounded-md bg-scrim/80 text-scrim-ink">
         Vorher
       </span>
     </div>
@@ -99,10 +99,10 @@ function startDrag(e: MouseEvent | TouchEvent) {
     <!-- Caption -->
     <div
       class="absolute bottom-0 inset-x-0 p-4 z-10"
-      style="background: linear-gradient(to top, color-mix(in oklab, var(--color-ink) 80%, transparent) 0%, transparent 100%);"
+      style="background: linear-gradient(to top, color-mix(in oklab, var(--color-scrim) 80%, transparent) 0%, transparent 100%);"
     >
-      <p class="text-sm font-semibold font-display text-accent-ink">{{ title }}</p>
-      <p v-if="location" class="text-xs text-accent-ink/70">{{ location }}</p>
+      <p class="text-sm font-semibold font-display text-scrim-ink">{{ title }}</p>
+      <p v-if="location" class="text-xs text-scrim-ink/70">{{ location }}</p>
     </div>
   </div>
 </template>

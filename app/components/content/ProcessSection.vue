@@ -6,10 +6,10 @@
 <template>
   <section id="ablauf" class="py-20 lg:py-28">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="relative bg-accent overflow-hidden rounded-[40px] px-10 py-16 lg:px-15 lg:py-25">
+      <div class="relative bg-band overflow-hidden rounded-[40px] px-10 py-16 lg:px-15 lg:py-25">
 
         <!-- Botanical: vine top-right -->
-        <div class="pointer-events-none absolute top-5 right-10 w-36 h-44 text-accent-ink opacity-20 rotate-12" aria-hidden="true">
+        <div class="pointer-events-none absolute top-5 right-10 w-36 h-44 text-band-ink opacity-20 rotate-12" aria-hidden="true">
           <svg viewBox="0 0 160 100" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
               <path d="M4 50 C 30 20, 60 80, 90 40 C 110 10, 140 60, 156 30" />
@@ -23,7 +23,7 @@
         </div>
 
         <!-- Botanical: twig bottom-left -->
-        <div class="pointer-events-none absolute bottom-10 left-10 w-30 h-36 text-accent-ink opacity-20 -rotate-10" aria-hidden="true">
+        <div class="pointer-events-none absolute bottom-10 left-10 w-30 h-36 text-band-ink opacity-20 -rotate-10" aria-hidden="true">
           <svg viewBox="0 0 140 60" fill="none" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
               <path d="M4 30 C 40 30, 80 30, 136 30" />
@@ -43,10 +43,10 @@
             <span class="eyebrow eyebrow-sun"><slot name="eyebrow" /></span>
           </div>
           <div>
-            <h2 class="display text-4xl lg:text-5xl mb-4 text-accent-ink">
+            <h2 class="display text-4xl lg:text-5xl mb-4 text-band-ink">
               <slot name="headline" />
             </h2>
-            <div class="text-[17px] leading-relaxed text-accent-ink/80">
+            <div class="text-[17px] leading-relaxed text-band-ink/80">
               <slot name="lead" />
             </div>
           </div>
@@ -56,7 +56,7 @@
         <div class="relative">
           <div
             class="absolute h-px top-7 left-[2%] right-[2%] opacity-35 hidden lg:block"
-            style="background: repeating-linear-gradient(90deg, var(--color-accent-ink) 0 6px, transparent 6px 14px)"
+            style="background: repeating-linear-gradient(90deg, var(--color-band-ink) 0 6px, transparent 6px 14px)"
             aria-hidden="true"
           />
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">

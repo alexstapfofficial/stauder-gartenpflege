@@ -11,7 +11,7 @@ useHead({
   htmlAttrs: { lang: 'de' },
   link: [{ rel: 'icon', href: '/favicon.ico' }],
   meta: [
-    { name: 'color-scheme', content: 'only light' },
+    { name: 'color-scheme', content: 'light dark' },
     { name: 'darkreader-lock', content: '' }
   ]
 })

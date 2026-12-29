@@ -4,7 +4,7 @@
 </script>
 
 <template>
-  <section id="leistungen" class="relative py-24 lg:py-32">
+  <section id="leistungen" class="relative py-12 lg:py-24">
     <!-- Botanical: branch top-left -->
     <div
       class="botanical"
@@ -44,7 +44,7 @@
 
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Section header: eyebrow left, heading + lead right -->
-      <div class="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 items-end mb-16 lg:mb-20">
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-8 lg:gap-16 items-end mb-8 lg:mb-14">
         <div>
           <span class="eyebrow"><slot name="eyebrow" /></span>
         </div>
@@ -59,7 +59,7 @@
       </div>
 
       <!-- Services card: cream bg, large radius, padded like the design -->
-      <div class="bg-cream rounded-[40px] py-16 lg:py-20 px-8 sm:px-12 lg:px-16">
+      <div class="bg-cream rounded-[40px] py-6 sm:py-10 lg:py-12 px-4 sm:px-10 lg:px-12">
         <div class="services-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <slot name="items" />
         </div>

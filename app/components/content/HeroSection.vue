@@ -9,27 +9,6 @@
       <div class="blob blob-1" />
     </div>
 
-    <!-- Botanical: fern bottom-left -->
-    <div
-      class="botanical sway-slow"
-      style="bottom: 60px; left: -30px; width: 200px; height: 240px; --rot: 8deg;"
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <path d="M50 200 C 48 160, 44 110, 50 40 C 52 28, 56 18, 62 10" />
-        <g fill="currentColor" fill-opacity=".3">
-          <ellipse cx="35" cy="55" rx="16" ry="5" transform="rotate(-30 35 55)" />
-          <ellipse cx="68" cy="62" rx="14" ry="5" transform="rotate(30 68 62)" />
-          <ellipse cx="33" cy="85" rx="18" ry="5" transform="rotate(-25 33 85)" />
-          <ellipse cx="70" cy="94" rx="16" ry="5" transform="rotate(28 70 94)" />
-          <ellipse cx="34" cy="118" rx="20" ry="5.5" transform="rotate(-22 34 118)" />
-          <ellipse cx="70" cy="128" rx="18" ry="5.5" transform="rotate(25 70 128)" />
-          <ellipse cx="36" cy="152" rx="22" ry="6" transform="rotate(-20 36 152)" />
-          <ellipse cx="68" cy="162" rx="20" ry="6" transform="rotate(22 68 162)" />
-        </g>
-      </svg>
-    </div>
-
     <!-- Botanical: branch top-right -->
     <div
       class="botanical sway"

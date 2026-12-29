@@ -22,7 +22,8 @@ export const PHONE_E164 = COUNTRY_CODE + PHONE_DIGITS.replace(/^0/, '')
 export const PHONE_HREF = `tel:${PHONE_DIGITS}`
 
 /** Vorausgefüllte WhatsApp-Nachricht. */
-export const WHATSAPP_MESSAGE = 'Hallo, ich habe eine Frage.'
+export const WHATSAPP_MESSAGE
+  = 'Sag mir kurz wer du bist, welche Leistung du brauchst und wo sich dein garten befindet, dann melde ich mich bei dir'
 
 export const WHATSAPP_HREF
   = `https://wa.me/${PHONE_E164}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`

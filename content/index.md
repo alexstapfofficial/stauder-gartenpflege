@@ -139,7 +139,7 @@ Galerie
 Ein paar *Vorher & Nachher.*
 
 #lead
-Bilder sagen mehr. Hier ein Auszug aus meinen letzten Projekten – ziehst mit dem Slider von links nach rechts.
+Bilder sagen mehr. Hier ein Auszug aus meinen letzten Projekten – am Handy wischen die Bilder beim Scrollen von Vorher zu Nachher, am Rechner ziehst du den Regler selbst.
 
 #items
   ::gallery-section-item{title="Garten komplett" location="Hanau" beforeSrc="/img/gallery/Hanau_nachher.webp" afterSrc="/img/gallery/Hanau_vorher.webp" beforeAlt="Garten vor der Erneuerung in Hanau" afterAlt="Garten nach der Erneuerung in Hanau"}

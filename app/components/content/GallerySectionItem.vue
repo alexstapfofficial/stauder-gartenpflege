@@ -1,4 +1,10 @@
 <script setup lang="ts">
+import {
+  GALLERY_SLIDER_DEFAULT,
+  GALLERY_SLIDER_MAX,
+  GALLERY_SLIDER_MIN
+} from '~/constants/gallery'
+
 withDefaults(defineProps<{
   title: string
   location?: string
@@ -10,16 +16,34 @@ withDefaults(defineProps<{
   location: ''
 })
 
-const sliderValue = ref(50)
+const item = ref<HTMLElement | null>(null)
+const { progress, enabled, release } = useScrollWipe(item)
 
-function startDrag(e: MouseEvent | TouchEvent) {
-  const container = (e.currentTarget as HTMLElement).closest('[data-gallery-item]') as HTMLElement
+// Scroll drives the divider on phones; dragging takes over for good.
+// Travel runs 0→100, the divider the other way: it starts on "Vorher" and
+// wipes across to "Nachher" as the tile rises through the viewport.
+const manual = ref(GALLERY_SLIDER_DEFAULT)
+const sliderValue = computed(() =>
+  enabled.value ? GALLERY_SLIDER_MAX - progress.value : manual.value
+)
+
+function positionFrom(event: MouseEvent | TouchEvent, container: HTMLElement): number {
+  const rect = container.getBoundingClientRect()
+  const clientX = 'touches' in event ? (event.touches[0]?.clientX ?? 0) : event.clientX
+  const ratio = (clientX - rect.left) / rect.width
+  return Math.min(GALLERY_SLIDER_MAX, Math.max(GALLERY_SLIDER_MIN, ratio * GALLERY_SLIDER_MAX))
+}
+
+function startDrag() {
+  const container = item.value
   if (!container) return
 
+  // Keep the divider where it is, then stop listening to scroll for this tile.
+  manual.value = sliderValue.value
+  release()
+
   const onMove = (moveEvent: MouseEvent | TouchEvent) => {
-    const rect = container.getBoundingClientRect()
-    const clientX = 'touches' in moveEvent ? (moveEvent.touches[0]?.clientX ?? 0) : moveEvent.clientX
-    sliderValue.value = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100))
+    manual.value = positionFrom(moveEvent, container)
   }
 
   const onUp = () => {
@@ -38,6 +62,7 @@ function startDrag(e: MouseEvent | TouchEvent) {
 
 <template>
   <div
+    ref="item"
     data-gallery-item
     class="group relative aspect-4/5 rounded-xl overflow-hidden select-none bg-line"
   >
@@ -76,8 +101,8 @@ function startDrag(e: MouseEvent | TouchEvent) {
     <div
       class="absolute inset-y-0 w-0.5 cursor-ew-resize z-10"
       :style="{ left: `${sliderValue}%`, backgroundColor: 'var(--color-cream)' }"
-      @mousedown="startDrag($event)"
-      @touchstart.prevent="startDrag($event)"
+      @mousedown="startDrag"
+      @touchstart.prevent="startDrag"
     >
       <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-cream">
         <UIcon name="i-lucide-chevrons-left-right" class="w-4 h-4 text-accent" />

@@ -114,7 +114,7 @@ Keine Formulare mit zwanzig Feldern. Einmal melden, kurz vorbeischauen, los geht
 
 #steps
   ::process-section-item{number="01" title="Melden"}
-  Schreib mir per WhatsApp - Sag kurz was du brauchst und wo dein Garten ist. Ich melde mich dann bei dir zur Vereinbarung eines Besichtigungstermins.
+  Schreib mir per :whatsapp-link - Sag kurz was du brauchst und wo dein Garten ist. Ich melde mich dann bei dir zur Vereinbarung eines Besichtigungstermins.
   ::
 
   ::process-section-item{number="02" title="Vorbeischauen"}

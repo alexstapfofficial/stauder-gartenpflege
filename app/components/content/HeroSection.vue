@@ -1,5 +1,11 @@
 <script setup lang="ts">
 // Content via named slots. HeroSectionItem sub-components → #stats slot
+import { WHATSAPP_HREF } from '~/constants/contact'
+
+// Geteilt von den beiden Varianten des Haupt-CTAs, damit sie nicht
+// auseinanderlaufen.
+const CTA_STYLE = 'background-color: var(--color-accent); color: var(--color-accent-ink);'
+const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-full'
 </script>
 
 <template>
@@ -107,11 +113,23 @@
           </div>
 
           <div class="flex flex-wrap gap-3">
+            <!-- Am Handy direkt in WhatsApp, am Rechner wie bisher zum
+                 Kontaktbereich im Footer. -->
+            <UButton
+              :to="WHATSAPP_HREF"
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              :style="CTA_STYLE"
+              :class="`lg:hidden ${CTA_CLASS}`"
+            >
+              <slot name="cta-primary" />
+            </UButton>
             <UButton
               to="#kontakt"
               size="lg"
-              style="background-color: var(--color-accent); color: var(--color-accent-ink);"
-              class="hover:opacity-90 transition-opacity font-medium px-6 rounded-full"
+              :style="CTA_STYLE"
+              :class="`hidden lg:inline-flex ${CTA_CLASS}`"
             >
               <slot name="cta-primary" />
             </UButton>

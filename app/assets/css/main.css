@@ -118,28 +118,31 @@ body {
   color: var(--color-accent);
 }
 
-/* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>) */
+/* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>)
+   Flächen bilden eine Helligkeitsleiter (bg < bg-soft < cream), damit Karten und
+   Panels sich vom Hintergrund abheben; die Rahmenfarbe ist bewusst deutlich heller
+   als die Flächen, sonst verschwinden Trennlinien und Tag-Umrandungen. */
 .dark {
   color-scheme: dark;
-  --color-bg: #121813;
-  --color-bg-soft: #1a221b;
-  --color-ink: #ece6d8;
-  --color-ink-soft: #bdb7a8;
-  --color-muted: #9a9586;
-  --color-line: #2d382e;
-  --color-accent: #a3c48d;
-  --color-accent-soft: #6f8f5c;
-  --color-accent-ink: #121813;
-  --color-cream: #1b231c;
-  --color-sun: #e0b85a;
+  --color-bg: #161e18;
+  --color-bg-soft: #202b22;
+  --color-ink: #f2ede1;
+  --color-ink-soft: #cbc6b6;
+  --color-muted: #a3a391;
+  --color-line: #5d7060;
+  --color-accent: #add592;
+  --color-accent-soft: #86ad6c;
+  --color-accent-ink: #0e140f;
+  --color-cream: #2b382e;
+  --color-sun: #ecc46d;
 
-  --color-band: #1d3120;
-  --color-band-ink: #ece6d8;
-  --color-band-accent: #a3c48d;
-  --color-band-accent-ink: #121813;
-  --color-footer: #0a0e0b;
-  --color-footer-ink: #ece6d8;
-  --color-scrim: #0a0e0b;
+  --color-band: #1f3522;
+  --color-band-ink: #eae5d8;
+  --color-band-accent: #add592;
+  --color-band-accent-ink: #0e140f;
+  --color-footer: #0b1410;
+  --color-footer-ink: #eae5d8;
+  --color-scrim: #070b08;
   --color-scrim-ink: #f4efe6;
   --color-paper: #f4efe6;
 

@@ -16,78 +16,123 @@ useHead({
   ]
 })
 
-const navLinks = [
+// Split around the centred logo badge; combined again for the mobile menu.
+const navLinksLeft = [
   { label: 'Leistungen', href: '#leistungen' },
   { label: 'Über mich', href: '#ueber-mich' },
-  { label: 'Ablauf', href: '#ablauf' },
+  { label: 'Ablauf', href: '#ablauf' }
+]
+
+const navLinksRight = [
   { label: 'Galerie', href: '#galerie' },
   { label: 'Einzugsgebiet', href: '#einzugsgebiet' }
 ]
 
+const navLinks = [...navLinksLeft, ...navLinksRight]
+
 const phone = '0151 · 2345 6789'
+const phoneHref = computed(() => `tel:${phone.replace(/\s|·/g, '')}`)
 const mobileMenuOpen = ref(false)
 </script>
 
 <template>
   <UApp>
     <!-- Navigation -->
-    <header
-      class="sticky top-0 z-50 border-b border-line backdrop-blur-sm bg-bg/90"
-    >
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16">
-          <!-- Logo -->
-          <NuxtLink to="/" class="shrink-0">
-            <AppLogo />
-          </NuxtLink>
-
-          <!-- Desktop nav links -->
-          <nav class="hidden lg:flex items-center gap-6">
-            <NuxtLink
-              v-for="link in navLinks"
-              :key="link.href"
-              :to="link.href"
-              class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+    <header class="sticky top-0 z-50 backdrop-blur-sm bg-bg/90">
+      <!-- Bar row: anchors the centred badge and the interrupted hairline -->
+      <div class="relative">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 h-16">
+            <!-- Left: nav links (desktop) / menu toggle (mobile) -->
+            <nav class="hidden lg:flex items-center gap-6">
+              <NuxtLink
+                v-for="link in navLinksLeft"
+                :key="link.href"
+                :to="link.href"
+                class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+              >
+                {{ link.label }}
+              </NuxtLink>
+            </nav>
+            <button
+              class="lg:hidden justify-self-start p-2 rounded-lg text-accent"
+              :aria-label="mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
+              :aria-expanded="mobileMenuOpen"
+              @click="mobileMenuOpen = !mobileMenuOpen"
             >
-              {{ link.label }}
-            </NuxtLink>
-          </nav>
+              <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-5 h-5" />
+            </button>
 
-          <!-- Right side -->
-          <div class="hidden lg:flex items-center gap-4">
+            <!-- Centre: reserves the badge width so both sides stay clear of it -->
+            <div class="w-32" aria-hidden="true" />
+
+            <!-- Right: remaining links, phone, CTA (desktop) / call button (mobile) -->
+            <div class="hidden lg:flex items-center justify-end gap-6">
+              <NuxtLink
+                v-for="link in navLinksRight"
+                :key="link.href"
+                :to="link.href"
+                class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+              >
+                {{ link.label }}
+              </NuxtLink>
+              <a
+                :href="phoneHref"
+                class="hidden xl:inline text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+              >
+                {{ phone }}
+              </a>
+              <UButton
+                to="#kontakt"
+                size="sm"
+                class="font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
+              >
+                Anfragen
+              </UButton>
+            </div>
             <a
-              :href="`tel:${phone.replace(/\s|·/g, '')}`"
-              class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
+              :href="phoneHref"
+              class="lg:hidden justify-self-end p-2 rounded-lg text-accent"
+              aria-label="Anrufen"
             >
-              {{ phone }}
+              <UIcon name="i-lucide-phone" class="w-5 h-5" />
             </a>
-            <UButton
-              to="#kontakt"
-              size="sm"
-              style="background-color: var(--color-accent); color: var(--color-accent-ink);"
-              class="hover:opacity-90 transition-opacity font-medium rounded-full"
-            >
-              Anfragen
-            </UButton>
           </div>
-
-          <!-- Mobile menu button -->
-          <button
-            class="lg:hidden p-2 rounded-lg text-accent"
-            :aria-label="mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
-            @click="mobileMenuOpen = !mobileMenuOpen"
-          >
-            <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-5 h-5" />
-          </button>
         </div>
+
+        <!-- Bottom hairline, interrupted where the semicircle attaches -->
+        <div class="absolute inset-x-0 bottom-0 flex" aria-hidden="true">
+          <div class="flex-1 h-px bg-line" />
+          <div class="w-32 shrink-0" />
+          <div class="flex-1 h-px bg-line" />
+        </div>
+
+        <!-- Semicircle: radius 64px, continues the hairline around the badge -->
+        <div
+          class="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 w-32 h-16 rounded-b-full border border-t-0 border-line backdrop-blur-sm bg-bg/90"
+          aria-hidden="true"
+        />
+
+        <!-- Logo: 96px, concentric with the semicircle -->
+        <NuxtLink
+          to="/"
+          class="absolute left-1/2 bottom-0 z-10 -translate-x-1/2 translate-y-1/2 w-24 h-24 rounded-full flex items-center justify-center"
+          aria-label="Stauder Gartenpflege – zur Startseite"
+        >
+          <img
+            src="/img/logo.svg"
+            alt="Stauder Gartenpflege"
+            class="w-full h-full object-contain dark:brightness-0 dark:invert"
+          >
+        </NuxtLink>
       </div>
 
-      <!-- Mobile menu -->
+      <!-- Mobile menu: top padding clears the protruding badge -->
       <div
         v-if="mobileMenuOpen"
-        class="lg:hidden border-t border-line bg-bg"
+        class="lg:hidden border-b border-line bg-bg"
       >
-        <div class="mx-auto max-w-6xl px-4 py-4 flex flex-col gap-3">
+        <div class="mx-auto max-w-6xl px-4 pt-20 pb-4 flex flex-col gap-3">
           <NuxtLink
             v-for="link in navLinks"
             :key="link.href"
@@ -99,7 +144,7 @@ const mobileMenuOpen = ref(false)
           </NuxtLink>
           <div class="pt-2 border-t border-line flex flex-col gap-2">
             <a
-              :href="`tel:${phone.replace(/\s|·/g, '')}`"
+              :href="phoneHref"
               class="text-sm font-medium text-ink-soft"
             >
               {{ phone }}
@@ -107,8 +152,7 @@ const mobileMenuOpen = ref(false)
             <UButton
               to="#kontakt"
               size="sm"
-              style="background-color: var(--color-accent); color: var(--color-accent-ink); width: fit-content;"
-              class="hover:opacity-90 transition-opacity font-medium rounded-full"
+              class="w-fit font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
               @click="mobileMenuOpen = false"
             >
               Anfragen

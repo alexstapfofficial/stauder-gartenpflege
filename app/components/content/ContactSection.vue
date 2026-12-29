@@ -5,7 +5,7 @@ const props = withDefaults(defineProps<{
   hours?: string
 }>(), {
   phone: '0160 · 9460 5341',
-  email: 'hallo@stauder-gartenpflege.de',
+  email: 'staudergartenpflege@gmail.com',
   hours: 'Mo–Sa, 7–18 Uhr'
 })
 

@@ -5,7 +5,6 @@ description: Professionelle Gartenpflege im Spessart. Rasenpflege, Rückschnitt,
 contact:
   phone: "0160 · 9460 5341"
   email: "staudergartenpflege@gmail.com"
-  hours: "Mo–Sa, 7–18 Uhr"
 ---
 
 ::hero-section
@@ -217,7 +216,7 @@ Du kommst von weiter entfernt? Für regelmäßige oder große Aufträge fahre ic
   ::
 ::
 
-::contact-section{phone="0160 · 9460 5341" email="staudergartenpflege@gmail.com" hours="Mo–Sa, 7–18 Uhr"}
+::contact-section{phone="0160 · 9460 5341" email="staudergartenpflege@gmail.com"}
 #eyebrow
 Kontakt
 

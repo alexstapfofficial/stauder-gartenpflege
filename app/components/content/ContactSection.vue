@@ -2,11 +2,9 @@
 const props = withDefaults(defineProps<{
   phone?: string
   email?: string
-  hours?: string
 }>(), {
   phone: '0160 · 9460 5341',
-  email: 'staudergartenpflege@gmail.com',
-  hours: 'Mo–Sa, 7–18 Uhr'
+  email: 'staudergartenpflege@gmail.com'
 })
 
 </script>
@@ -47,42 +45,28 @@ const props = withDefaults(defineProps<{
     </div>
 
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-10 items-start">
-
-        <!-- Contact column -->
-        <div>
-          <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-footer-ink/60 mb-4">
-            <slot name="eyebrow" />
-          </h4>
-          <div class="display text-[44px] mb-6" style="line-height: 1.05;">
-            <slot name="heading" />
-          </div>
-          <div class="flex flex-col gap-2.5 text-[15px]">
-            <a :href="`tel:${props.phone.replace(/[\s·]/g, '')}`" class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors">
-              <UIcon name="i-lucide-phone" class="w-4 h-4 shrink-0" />
-              {{ props.phone }}
-            </a>
-            <a :href="`mailto:${props.email}`" class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors">
-              <UIcon name="i-lucide-mail" class="w-4 h-4 shrink-0" />
-              {{ props.email }}
-            </a>
-            <span class="flex items-center gap-2.5 text-footer-ink/60">
-              <UIcon name="i-lucide-map-pin" class="w-4 h-4 shrink-0" />
-              Mönchberg · Spessart
-            </span>
-          </div>
+      <!-- Contact column -->
+      <div class="max-w-xl">
+        <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-footer-ink/60 mb-4">
+          <slot name="eyebrow" />
+        </h4>
+        <div class="display text-[44px] mb-6" style="line-height: 1.05;">
+          <slot name="heading" />
         </div>
-
-        <!-- Öffnungszeiten -->
-        <div>
-          <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-footer-ink/60 mb-4">Öffnungszeiten</h4>
-          <ul class="flex flex-col gap-2.5 text-[14.5px]">
-            <li class="text-footer-ink/80">Mo – Fr · 08 – 18 Uhr</li>
-            <li class="text-footer-ink/50">Sa · nach Absprache</li>
-            <li class="flex items-center gap-2 text-footer-ink/50">So · Familie <UIcon name="i-lucide-heart" class="w-3.5 h-3.5" /></li>
-          </ul>
+        <div class="flex flex-col gap-2.5 text-[15px]">
+          <a :href="`tel:${props.phone.replace(/[\s·]/g, '')}`" class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors">
+            <UIcon name="i-lucide-phone" class="w-4 h-4 shrink-0" />
+            {{ props.phone }}
+          </a>
+          <a :href="`mailto:${props.email}`" class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors">
+            <UIcon name="i-lucide-mail" class="w-4 h-4 shrink-0" />
+            {{ props.email }}
+          </a>
+          <span class="flex items-center gap-2.5 text-footer-ink/60">
+            <UIcon name="i-lucide-map-pin" class="w-4 h-4 shrink-0" />
+            Mönchberg · Spessart
+          </span>
         </div>
-
       </div>
 
       <!-- Bottom bar -->

@@ -22,7 +22,6 @@ export default defineContentConfig({
         contact: z.object({
           phone: z.string(),
           email: z.string(),
-          hours: z.string(),
           ctaText: z.string()
         })
       })

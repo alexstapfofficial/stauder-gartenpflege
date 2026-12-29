@@ -142,7 +142,7 @@ Ein paar *Vorher & Nachher.*
 Bilder sagen mehr. Hier ein Auszug aus meinen letzten Projekten – am Handy wischen die Bilder beim Scrollen von Vorher zu Nachher, am Rechner ziehst du den Regler selbst.
 
 #items
-  ::gallery-section-item{title="Garten komplett" location="Hanau" beforeSrc="/img/gallery/Hanau_nachher.webp" afterSrc="/img/gallery/Hanau_vorher.webp" beforeAlt="Garten vor der Erneuerung in Hanau" afterAlt="Garten nach der Erneuerung in Hanau"}
+  ::gallery-section-item{title="Garten komplett" location="Hanau" beforeSrc="/img/gallery/Hanau_vorher.webp" afterSrc="/img/gallery/Hanau_nachher.webp" beforeAlt="Garten vor der Erneuerung in Hanau" afterAlt="Garten nach der Erneuerung in Hanau"}
   ::
 
   ::gallery-section-item{title="Pflaster gereinigt" beforeSrc="/img/gallery/vor_pflaster.webp" afterSrc="/img/gallery/nach_pflaster.webp" beforeAlt="Hofeinfahrt mit vermoostem, von Unkraut durchwachsenem Pflaster vor der Reinigung" afterAlt="Dieselbe Hofeinfahrt nach der Pflasterreinigung mit sauberen, wieder rötlichen Steinen"}

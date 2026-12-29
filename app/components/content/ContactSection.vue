@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { PHONE_DISPLAY } from '~/constants/contact'
+
 const props = withDefaults(defineProps<{
   phone?: string
   email?: string
 }>(), {
-  phone: '0160 · 9460 5341',
+  phone: PHONE_DISPLAY,
   email: 'staudergartenpflege@gmail.com'
 })
 

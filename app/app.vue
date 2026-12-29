@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from '~/constants/contact'
+
 useSeoMeta({
   title: 'Stauder Gartenpflege – Dein Garten. Meine Leidenschaft.',
   description: 'Professionelle Gartenpflege im Spessart. Rasenpflege, Rückschnitt, Beetpflege und mehr – zuverlässig, sorgfältig, ohne Chemie.',
@@ -30,8 +32,6 @@ const navLinksRight = [
 
 const navLinks = [...navLinksLeft, ...navLinksRight]
 
-const phone = '0160 · 9460 5341'
-const phoneHref = computed(() => `tel:${phone.replace(/\s|·/g, '')}`)
 const mobileMenuOpen = ref(false)
 </script>
 
@@ -77,10 +77,10 @@ const mobileMenuOpen = ref(false)
                 {{ link.label }}
               </NuxtLink>
               <a
-                :href="phoneHref"
+                :href="PHONE_HREF"
                 class="hidden xl:inline text-sm font-medium text-ink-soft transition-colors hover:text-accent"
               >
-                {{ phone }}
+                {{ PHONE_DISPLAY }}
               </a>
               <UButton
                 to="#kontakt"
@@ -91,11 +91,13 @@ const mobileMenuOpen = ref(false)
               </UButton>
             </div>
             <a
-              :href="phoneHref"
+              :href="WHATSAPP_HREF"
+              target="_blank"
+              rel="noopener noreferrer"
               class="lg:hidden justify-self-end p-2 rounded-lg text-accent"
-              aria-label="Anrufen"
+              aria-label="Per WhatsApp schreiben"
             >
-              <UIcon name="i-lucide-phone" class="w-5 h-5" />
+              <UIcon name="i-simple-icons-whatsapp" class="w-5 h-5" />
             </a>
           </div>
         </div>
@@ -144,10 +146,10 @@ const mobileMenuOpen = ref(false)
           </NuxtLink>
           <div class="pt-2 border-t border-line flex flex-col gap-2">
             <a
-              :href="phoneHref"
+              :href="PHONE_HREF"
               class="text-sm font-medium text-ink-soft"
             >
-              {{ phone }}
+              {{ PHONE_DISPLAY }}
             </a>
             <UButton
               to="#kontakt"

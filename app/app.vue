@@ -115,6 +115,13 @@ const mobileMenuOpen = ref(false)
           aria-hidden="true"
         />
 
+        <!-- Theme toggle: hangs below the bar, flush with the content edge -->
+        <div class="absolute inset-x-0 top-full pointer-events-none">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex justify-end">
+            <ThemeToggle class="pointer-events-auto mt-3" />
+          </div>
+        </div>
+
         <!-- Logo: 96px, concentric with the semicircle -->
         <NuxtLink
           to="/"

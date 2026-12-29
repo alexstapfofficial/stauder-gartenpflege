@@ -3,14 +3,14 @@ title: Stauder Gartenpflege – Dein Garten. Meine Leidenschaft.
 description: Professionelle Gartenpflege im Spessart. Rasenpflege, Rückschnitt, Beetpflege und mehr – zuverlässig, sorgfältig, ohne Chemie.
 
 contact:
-  phone: "0151 · 2345 6789"
+  phone: "0160 · 9460 5341"
   email: "hallo@stauder-gartenpflege.de"
   hours: "Mo–Sa, 7–18 Uhr"
 ---
 
 ::hero-section
 #eyebrow
-lokalerBetrieb · Spessart
+Stauder Gartenpflege · Spessart
 
 #headline
 Dein Garten.
@@ -217,7 +217,7 @@ Du kommst von weiter entfernt? Für regelmäßige oder große Aufträge fahre ic
   ::
 ::
 
-::contact-section{phone="0151 · 2345 6789" email="hallo@stauder-gartenpflege.de" hours="Mo–Sa, 7–18 Uhr"}
+::contact-section{phone="0160 · 9460 5341" email="hallo@stauder-gartenpflege.de" hours="Mo–Sa, 7–18 Uhr"}
 #eyebrow
 Kontakt
 

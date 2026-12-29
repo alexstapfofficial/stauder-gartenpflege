@@ -23,7 +23,8 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   routeRules: {
-    '/': { prerender: true }
+    '/': { prerender: true },
+    '/datenschutz': { prerender: true }
   },
 
   features: {

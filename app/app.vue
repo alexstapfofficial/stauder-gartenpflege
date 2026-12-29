@@ -30,7 +30,7 @@ const navLinksRight = [
 
 const navLinks = [...navLinksLeft, ...navLinksRight]
 
-const phone = '0151 · 2345 6789'
+const phone = '0160 · 9460 5341'
 const phoneHref = computed(() => `tel:${phone.replace(/\s|·/g, '')}`)
 const mobileMenuOpen = ref(false)
 </script>

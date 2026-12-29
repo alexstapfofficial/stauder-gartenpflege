@@ -2,6 +2,11 @@ import { defineCollection, defineContentConfig, z } from '@nuxt/content'
 
 export default defineContentConfig({
   collections: {
+    legal: defineCollection({
+      type: 'page',
+      source: 'datenschutz.md'
+    }),
+
     home: defineCollection({
       type: 'page',
       source: 'index.md',

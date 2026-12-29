@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="group relative overflow-hidden py-7 px-5 sm:py-9 sm:px-8 border-b border-r border-line transition-colors duration-300 hover:bg-accent/5 cursor-default">
+  <div class="group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-line transition-colors duration-300 hover:bg-accent/5 cursor-default">
     <!-- Botanical corner: appears on hover -->
     <div class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-accent pointer-events-none" aria-hidden="true">
       <svg viewBox="0 0 60 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">

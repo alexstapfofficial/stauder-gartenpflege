@@ -59,7 +59,7 @@
       </div>
 
       <!-- Services card: cream bg, large radius, padded like the design -->
-      <div class="bg-cream rounded-[40px] py-6 sm:py-10 lg:py-12 px-4 sm:px-10 lg:px-12">
+      <div class="bg-cream rounded-[40px] py-6 sm:py-8 px-4 sm:px-8">
         <div class="services-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <slot name="items" />
         </div>

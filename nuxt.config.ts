@@ -24,7 +24,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/': { prerender: true },
-    '/datenschutz': { prerender: true }
+    '/datenschutz': { prerender: true },
+    '/impressum': { prerender: true }
   },
 
   features: {

@@ -4,7 +4,7 @@ export default defineContentConfig({
   collections: {
     legal: defineCollection({
       type: 'page',
-      source: 'datenschutz.md'
+      source: '{datenschutz,impressum}.md'
     }),
 
     home: defineCollection({

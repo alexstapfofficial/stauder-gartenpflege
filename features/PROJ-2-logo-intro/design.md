@@ -51,3 +51,10 @@ Nein, alles läuft im Browser.
 - **Entscheidung:** Satz als Inhaltsbaustein in der Startseite | **Alternative:** Feld im Seitenkopf der Inhaltsdatei | **Abwägung:** So pflegt Fabian alle übrigen Abschnitte schon. (2026-12-30)
 - **Entscheidung:** Triebe im Hellmodus im hellsten vorhandenen Grün | **Alternative:** Grünton des Prototyps | **Abwägung:** Die Spec verlangt bestehende Tokens, der Ton ist etwas ruhiger als im Prototyp. (2026-12-30)
 - **Entscheidung:** Ankunft und fertige Leiste im selben Moment | **Alternative:** Zeiten des Prototyps, dort ist das Logo kurz vor der Leiste fertig | **Abwägung:** Die Spec verlangt es so. (2026-12-30)
+
+## Umsetzung
+- Gebaut wie geplant. Logo und "Termin anfragen" sind jetzt gemeinsame Bausteine, die Navigation und Hero ebenfalls nutzen. Deren Aussehen und Verhalten ist gleich geblieben.
+- **Neuladen mitten auf der Seite:** Der Router merkt sich die Position beim Neuladen nicht zuverlässig. Deshalb gilt zusätzlich: Scrollt die Seite nach einem Neuladen, bevor der Besucher etwas getan hat, war es der Browser, und das Intro entfällt.
+- **Sehr schnelles Scrollen:** Ist das Logo noch nicht fertig gewachsen, wächst es in der Navigationsleiste zu Ende. Erst danach entfällt der Intro-Bereich.
+- **Wachstumskarte hängt:** Nach 10 Sekunden erscheint alles fertig.
+- **Handy im Querformat:** weniger Abstand und kein Pfeil, damit das Logo Platz hat.

@@ -40,10 +40,22 @@ const introState = page => page.evaluate(() => document.documentElement.dataset.
 const waitForGrown = page => page.waitForSelector(`${TRAVELLER} canvas.invisible`, { state: 'attached', timeout: INTRO_TIMEOUT })
 const waitForDone = page => page.waitForFunction(() => !document.documentElement.dataset.logoIntro)
 
-/** Scrollt und wartet, bis die Position gezeichnet ist. */
+/** Scrollt und wartet, bis die Position ruht (manche Browser scrollen weich). */
 async function scrollBy(page, distance) {
+  const before = await page.evaluate(() => scrollY)
   await page.mouse.wheel(0, distance)
-  await page.waitForTimeout(100)
+  await page.waitForFunction(y => scrollY !== y, before)
+  await page.evaluate(() => new Promise((resolve) => {
+    let last = scrollY
+    let still = 0
+    const check = () => {
+      still = scrollY === last ? still + 1 : 0
+      last = scrollY
+      if (still >= 4) resolve()
+      else requestAnimationFrame(check)
+    }
+    check()
+  }))
 }
 
 async function assertDocked(page, viewport) {
@@ -115,10 +127,13 @@ for (const viewport of [PHONE, DESKTOP]) {
       assert.deepEqual(await page.locator(TRAVELLER).boundingBox(), start, 'zurück zur Ausgangsgröße')
 
       await scrollBy(page, viewport.height)
+      await page.waitForSelector(NAV_LOGO, { state: 'visible' })
       await assertDocked(page, viewport)
       await waitForDone(page)
-      await scrollBy(page, -viewport.height * 3)
+      // Nach dem Entfernen gleitet der Inhalt noch nach.
       await page.waitForTimeout(800)
+      await scrollBy(page, viewport.height)
+      await scrollBy(page, -viewport.height * 3)
       await assertDocked(page, viewport)
       assert.equal(await page.evaluate(() => scrollY), 0)
       assert.equal(await page.evaluate(() => document.querySelector('main h1').closest('section').getBoundingClientRect().top), 64, 'Hero beginnt direkt unter der Leiste')
@@ -177,7 +192,7 @@ test('Neuladen: kein Intro mitten auf der Seite, wieder Intro ganz oben', async 
     await assertDocked(page, DESKTOP)
 
     await scrollBy(page, -9000)
-    await page.waitForTimeout(500)
+    await page.waitForTimeout(500) // WebKit merkt sich die Position verzögert
     await page.reload({ waitUntil: 'networkidle' })
     assert.equal(await introState(page), 'running')
   })

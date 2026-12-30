@@ -39,8 +39,9 @@ export const LOGO_INTRO_HEAD_SCRIPT = `(function () {
   preload.href = '${GROWTH_MAP_SRC}'
   document.head.appendChild(preload)
 
+  // Safari kennt den Eintrag hier noch nicht, nur die ältere Schnittstelle
   var entry = performance.getEntriesByType('navigation')[0]
-  if (!entry || entry.type === 'navigate') return
+  if (entry ? entry.type === 'navigate' : !performance.navigation.type) return
   var inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
   function stop() {
     root.style.scrollBehavior = ''

@@ -29,18 +29,22 @@ Markup** — immer `bg-bg`, `text-ink`, `border-line` und so weiter.
 | `ink-soft` | `#4a5649` | Sekundärtext |
 | `muted` | `#4a4640` | Labels, Nummern, Monospace-Kleinkram |
 | `line` | `#d8cfbd` | Trennlinien, Rahmen, Tag-Umrandungen |
-| `accent` | `#2e4a2b` | Dunkelgrün: Buttons, Hervorhebungen |
+| `accent` | `#2b382e` | Primärgrün (`primary-600`, auch Nuxt-UI-`primary`): Buttons, Hervorhebungen |
 | `accent-soft` | `#5b7a4b` | hellere Akzentvariante |
 | `accent-ink` | `#f4efe6` | Text **auf** Akzentflächen |
 | `sun` | `#d4a94a` | Goldakzent: Schrift nur auf Grün, auf Creme nur als Linie |
-| `band` / `band-ink` | `#2e4a2b` / `#f4efe6` | dunkelgrünes Band (Ablauf-Abschnitt) |
-| `panel` / `panel-ink` | `#2e4a2b` / `#f4efe6` | dunkelgrüne Leistungskarte und Text darauf |
+| `band` / `band-ink` | `#2b382e` / `#f4efe6` | dunkelgrünes Band (Ablauf-Abschnitt) |
+| `panel` / `panel-ink` | `#2b382e` / `#f4efe6` | dunkelgrüne Leistungskarte und Text darauf |
 | `panel-muted` / `panel-line` | `#d8cfbd` / `#7f9a75` | Nummern bzw. Trennlinien und Tag-Rahmen auf der Karte |
 | `panel-accent` | `#f4efe6` | Hover-Fläche und Ranke auf der Karte |
 | `eyebrow-line` | `#d4a94a` | Linie vor den Abschnittslabels |
-| `footer` / `footer-ink` | `#2e4a2b` / `#f4efe6` | Footer |
+| `footer` / `footer-ink` | `#2b382e` / `#f4efe6` | Footer |
 | `scrim` / `scrim-ink` | `#1d2a22` / `#f4efe6` | Überlagerungen auf Bildern |
 | `paper` | `#faf6ee` | Aufkleber und Karten über Bildern |
+
+Alle grünen Flächen des Hellmodus und das Logo nutzen **ein** Grün,
+`primary-600` (`#2b382e`). Es ist dasselbe wie die Leistungskarte im
+Dunkelmodus. Im `logo.svg` steht der Wert fest, bei Änderungen dort mitziehen.
 
 ### Dunkelmodus
 

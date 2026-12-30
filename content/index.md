@@ -7,6 +7,11 @@ contact:
   email: "staudergartenpflege@gmail.com"
 ---
 
+::logo-intro
+#tagline
+Alles für dein Zuhause unter freiem Himmel
+::
+
 ::hero-section
 #eyebrow
 Stauder Gartenpflege · Spessart

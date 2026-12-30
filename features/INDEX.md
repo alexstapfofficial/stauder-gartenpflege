@@ -9,7 +9,7 @@
 | ID | Feature | Status | Ordner |
 |---|---|---|---|
 | PROJ-1 | Einwilligung für Web-Analytics | Roadmap | |
-| PROJ-2 | Logo-Intro | In Progress | features/PROJ-2-logo-intro/ |
+| PROJ-2 | Logo-Intro | Approved | features/PROJ-2-logo-intro/ |
 
 ### PROJ-1 im Kern
 

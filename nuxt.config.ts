@@ -4,8 +4,7 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
     '@nuxt/ui',
     '@nuxt/content',
-    '@nuxt/image',
-    '@nuxtjs/google-fonts'
+    '@nuxt/image'
   ],
 
   devtools: {
@@ -53,28 +52,18 @@ export default defineNuxtConfig({
     }
   },
 
-  googleFonts: {
-    families: {
-      'Fraunces': {
-        wght: '100..900',
-        ital: '100..900'
-      },
-      'Inter': {
-        wght: '300..700'
-      },
-      'Instrument Serif': {
-        wght: '400',
-        ital: '400'
-      },
-      'Great Vibes': {
-        wght: '400'
-      }
+  // @nuxt/fonts wird von Nuxt UI registriert; die Zuweisung erfolgt über --font-* in main.css
+  fonts: {
+    provider: 'google',
+    defaults: {
+      subsets: ['latin', 'latin-ext']
     },
-    display: 'swap',
-    preload: false,
-    preconnect: false,
-    download: true,
-    inject: true
+    families: [
+      { name: 'Geist', weights: ['400 700'], styles: ['normal'] },
+      { name: 'Instrument Serif', weights: [400], styles: ['normal', 'italic'] },
+      { name: 'Fraunces', weights: [600], styles: ['normal'] },
+      { name: 'Great Vibes', weights: [400], styles: ['normal'] }
+    ]
   },
 
   image: {

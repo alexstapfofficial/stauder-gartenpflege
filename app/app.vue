@@ -33,6 +33,8 @@ const navLinksRight = [
 const navLinks = [...navLinksLeft, ...navLinksRight]
 
 const mobileMenuOpen = ref(false)
+
+const { open: openWhatsappDialog } = useWhatsappDialog()
 </script>
 
 <template>
@@ -102,6 +104,8 @@ const mobileMenuOpen = ref(false)
               rel="noopener noreferrer"
               class="lg:hidden justify-self-end p-2 rounded-lg text-accent"
               aria-label="Per WhatsApp schreiben"
+              aria-haspopup="dialog"
+              @click.prevent="openWhatsappDialog"
             >
               <UIcon
                 name="i-simple-icons-whatsapp"
@@ -186,5 +190,7 @@ const mobileMenuOpen = ref(false)
     <UMain>
       <NuxtPage />
     </UMain>
+
+    <WhatsappDialog />
   </UApp>
 </template>

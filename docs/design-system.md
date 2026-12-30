@@ -67,14 +67,14 @@ beanstandet wurde. Bekannte Schuld, kein Versehen.
 | Token | Schrift | Verwendung |
 |---|---|---|
 | `--font-display` | Instrument Serif | Überschriften, große Zahlen |
-| `--font-sans` | Inter 300–700 | Fließtext |
+| `--font-sans` | Geist 400–700 | Fließtext |
 | `--font-script` | Fraunces 100–900, kursiv | hervorgehobene Wörter in Überschriften |
 | `--font-signature` | Great Vibes | Unterschrift im Über-mich-Teil |
 | `--font-mono` | Geist Mono (lokal) | Eyebrows, Nummern, Tags — immer `uppercase` mit weitem `tracking` |
 
 Das wiederkehrende Muster einer Sektion: Monospace-Eyebrow in Versalien,
 darunter eine Serifen-Überschrift mit **einem** kursiven Wort in Fraunces,
-darunter Fließtext in Inter.
+darunter Fließtext in Geist.
 
 `font-display: swap` — Text ist sofort lesbar, auch bevor die Schrift da ist.
 

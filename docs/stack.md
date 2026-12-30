@@ -15,7 +15,7 @@
 | **Datenhaltung** | Keine. Inhalte liegen als Markdown im Repo; `better-sqlite3` ist nur der lokale Index von Nuxt Content |
 | **Login** | Keiner. Es gibt keine Konten und keine Nutzerdaten |
 | **Bilder** | `@nuxt/image` mit IPX, Quellformat WebP |
-| **Schriften** | `@nuxtjs/google-fonts` (Instrument Serif, Inter, Fraunces, Great Vibes) + Geist Mono lokal aus `public/fonts/` |
+| **Schriften** | `@nuxt/fonts` über Nuxt UI (Geist, Instrument Serif, Fraunces, Great Vibes; Zuweisung in `main.css`) + Geist Mono lokal aus `public/fonts/` |
 | **Tests** | **Keine.** Kein Testframework installiert, kein `test`-Script — siehe „Offene Punkte" |
 | **Lint** | `@nuxt/eslint`, Flat Config in `eslint.config.mjs`, stylistic mit `commaDangle: never` und `braceStyle: 1tbs` |
 | **Typecheck** | `nuxt typecheck` (vue-tsc) |

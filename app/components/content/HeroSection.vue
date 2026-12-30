@@ -6,6 +6,8 @@ import { WHATSAPP_HREF } from '~/constants/contact'
 // auseinanderlaufen.
 const CTA_STYLE = 'background-color: var(--color-accent); color: var(--color-accent-ink);'
 const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-full'
+
+const { open: openWhatsappDialog } = useWhatsappDialog()
 </script>
 
 <template>
@@ -180,7 +182,7 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
           </div>
 
           <div class="flex flex-wrap gap-3">
-            <!-- Am Handy direkt in WhatsApp, am Rechner wie bisher zum
+            <!-- Am Handy per Rückfrage zu WhatsApp, am Rechner wie bisher zum
                  Kontaktbereich im Footer. -->
             <UButton
               :to="WHATSAPP_HREF"
@@ -189,6 +191,8 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
               size="lg"
               :style="CTA_STYLE"
               :class="`lg:hidden ${CTA_CLASS}`"
+              aria-haspopup="dialog"
+              @click.prevent="openWhatsappDialog"
             >
               <slot name="cta-primary" />
             </UButton>

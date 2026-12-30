@@ -31,7 +31,7 @@ defineProps<{
 
     <span class="font-mono text-[11px] tracking-[0.16em] text-muted">{{ number }}</span>
 
-    <h3 class="display text-[2rem] text-ink mt-[18px] mb-[10px]">
+    <h3 class="display text-[2rem] text-ink dark:text-sun mt-[18px] mb-[10px]">
       {{ title }}
     </h3>
 

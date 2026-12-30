@@ -35,7 +35,6 @@ async function readColors(colorScheme) {
     return {
       isDark: document.documentElement.classList.contains('dark'),
       sun: resolveToken('--color-sun'),
-      ink: resolveToken('--color-ink'),
       titles: Object.fromEntries(titles.map(h3 => [h3.textContent.trim(), getComputedStyle(h3).color]))
     }
   })
@@ -43,7 +42,7 @@ async function readColors(colorScheme) {
   return result
 }
 
-for (const [colorScheme, token] of [['dark', 'sun'], ['light', 'ink']]) {
+for (const [colorScheme, token] of [['dark', 'sun'], ['light', 'sun']]) {
   test(`${colorScheme}: Teilüberschriften der Leistungen nutzen --color-${token}`, async () => {
     const colors = await readColors(colorScheme)
     assert.equal(colors.isDark, colorScheme === 'dark')

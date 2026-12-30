@@ -264,5 +264,6 @@ const props = withDefaults(defineProps<{
 :deep(p em) {
   color: var(--color-sun);
   font-style: italic;
+  text-decoration: none;
 }
 </style>

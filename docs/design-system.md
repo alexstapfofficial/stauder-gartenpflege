@@ -24,7 +24,7 @@ Markup** — immer `bg-bg`, `text-ink`, `border-line` und so weiter.
 |---|---|---|
 | `bg` | `#f4efe6` | Seitenhintergrund, warmes Creme |
 | `bg-soft` | `#ebe4d6` | leicht abgesetzte Flächen |
-| `cream` | `#faf6ee` | Karten auf dem Hintergrund (Leistungen) |
+| `cream` | `#faf6ee` | kleine Karten auf dem Hintergrund (Hero) |
 | `ink` | `#1d2a22` | Fließtext und Überschriften |
 | `ink-soft` | `#4a5649` | Sekundärtext |
 | `muted` | `#4a4640` | Labels, Nummern, Monospace-Kleinkram |
@@ -32,8 +32,12 @@ Markup** — immer `bg-bg`, `text-ink`, `border-line` und so weiter.
 | `accent` | `#2e4a2b` | Dunkelgrün: Buttons, Hervorhebungen |
 | `accent-soft` | `#5b7a4b` | hellere Akzentvariante |
 | `accent-ink` | `#f4efe6` | Text **auf** Akzentflächen |
-| `sun` | `#d4a94a` | sparsamer Goldakzent (kursive Wörter) |
+| `sun` | `#d4a94a` | Goldakzent: Schrift nur auf Grün, auf Creme nur als Linie |
 | `band` / `band-ink` | `#2e4a2b` / `#f4efe6` | dunkelgrünes Band (Ablauf-Abschnitt) |
+| `panel` / `panel-ink` | `#2e4a2b` / `#f4efe6` | dunkelgrüne Leistungskarte und Text darauf |
+| `panel-muted` / `panel-line` | `#d8cfbd` / `#7f9a75` | Nummern bzw. Trennlinien und Tag-Rahmen auf der Karte |
+| `panel-accent` | `#f4efe6` | Hover-Fläche und Ranke auf der Karte |
+| `eyebrow-line` | `#d4a94a` | Linie vor den Abschnittslabels |
 | `footer` / `footer-ink` | `#2e4a2b` / `#f4efe6` | Footer |
 | `scrim` / `scrim-ink` | `#1d2a22` / `#f4efe6` | Überlagerungen auf Bildern |
 | `paper` | `#faf6ee` | Aufkleber und Karten über Bildern |
@@ -54,16 +58,18 @@ Die Dunkelwerte sind **nicht** invertierte Hellwerte. Zwei Regeln, die beim
 
 Akzent im Dunkelmodus ist das helle Grün `#add592` mit dunklem `accent-ink`
 `#0e140f` — das dunkle Grün des Hellmodus wäre unsichtbar.
-Kursive Wörter in Überschriften sind im Dunkelmodus golden (`sun`), im
-Hellmodus bleiben sie `accent`. Ebenso golden sind im Dunkelmodus die
-Teilüberschriften der Leistungskarten; im Hellmodus bleiben sie `ink`.
+Kursive Wörter in Überschriften sind im Dunkelmodus golden (`sun`). Im
+Hellmodus bleiben sie `accent` und sind golden unterstrichen, weil Gold als
+Schrift auf Creme nur 1,9 Kontrast hat. Die Teilüberschriften der
+Leistungskarte sind in beiden Modi golden, denn die Karte ist in beiden grün.
 
 ### Kontrast-Schuld
 
 Der **Hellmodus** hat mit 1,06 Flächenkontrast (`cream` gegen `bg`) und 1,43
-bei den Rahmen schwächere Werte als der Dunkelmodus vor seiner
+bei den Rahmen (`line`) schwächere Werte als der Dunkelmodus vor seiner
 Überarbeitung. Bisher bewusst nicht angefasst, weil nur der Dunkelmodus
-beanstandet wurde. Bekannte Schuld, kein Versehen.
+beanstandet wurde. Bekannte Schuld, kein Versehen. Die Leistungskarte ist
+seit #9 davon ausgenommen: Sie nutzt die `panel`-Farben.
 
 ## Typografie
 

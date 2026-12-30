@@ -144,8 +144,8 @@
         </div>
       </div>
 
-      <!-- Services card: cream bg, large radius, padded like the design -->
-      <div class="bg-cream rounded-[40px] py-2 sm:py-4 px-2 sm:px-4">
+      <!-- Services card: green panel, large radius, padded like the design -->
+      <div class="bg-panel rounded-[40px] py-2 sm:py-4 px-2 sm:px-4">
         <div class="services-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <slot name="items" />
         </div>
@@ -186,13 +186,13 @@
 /* ── Border removal: tablet (2 col) ── */
 @media (min-width: 640px) {
   .services-grid :deep(> div) {
-    border-right: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-panel-line);
   }
   .services-grid :deep(> div:nth-child(2n)) {
     border-right: none;
   }
   .services-grid :deep(> div:last-child) {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-panel-line);
   }
   .services-grid :deep(> div:nth-last-child(-n+2)) {
     border-bottom: none;
@@ -202,13 +202,13 @@
 /* ── Border removal: desktop (3 col) ── */
 @media (min-width: 1024px) {
   .services-grid :deep(> div:nth-child(2n)) {
-    border-right: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-panel-line);
   }
   .services-grid :deep(> div:nth-child(3n)) {
     border-right: none;
   }
   .services-grid :deep(> div:nth-last-child(-n+2)) {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-panel-line);
   }
   .services-grid :deep(> div:nth-last-child(-n+3)) {
     border-bottom: none;

@@ -33,11 +33,19 @@
   --color-band-ink: #f4efe6;
   --color-band-accent: #f4efe6;
   --color-band-accent-ink: #2e4a2b;
+  --color-panel: #2e4a2b;
+  --color-panel-ink: #f4efe6;
+  --color-panel-muted: #d8cfbd;
+  --color-panel-line: #7f9a75;
+  --color-panel-accent: #f4efe6;
   --color-footer: #2e4a2b;
   --color-footer-ink: #f4efe6;
   --color-scrim: #1d2a22;
   --color-scrim-ink: #f4efe6;
   --color-paper: #faf6ee;
+
+  /* Linie vor den Abschnittslabels; im Darkmode in der Farbe des Labels */
+  --color-eyebrow-line: #d4a94a;
 
   --color-primary-50: #f4efe6;
   --color-primary-100: #ebe4d6;
@@ -94,8 +102,13 @@ body {
   content: "";
   width: 18px;
   height: 1px;
-  background: currentColor;
+  background: var(--color-eyebrow-line);
   flex-shrink: 0;
+}
+
+/* Ohne Goldlinie, für Links außerhalb der Startseite */
+.eyebrow-plain::before {
+  background: currentColor;
 }
 
 /* Sun/gold variant for dark section backgrounds */
@@ -116,11 +129,17 @@ body {
   font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   color: var(--color-accent);
+  /* Gold ist als Schrift auf hellem Grund kaum lesbar, daher nur als Linie */
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
 }
 
 /* Im Darkmode heben sich Schlagwörter in Gold ab, wie im Kontaktbereich */
 .dark .display em {
   color: var(--color-sun);
+  text-decoration: none;
 }
 
 /* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>)
@@ -145,11 +164,17 @@ body {
   --color-band-ink: #eae5d8;
   --color-band-accent: #add592;
   --color-band-accent-ink: #0e140f;
+  --color-panel: #2b382e;
+  --color-panel-ink: #cbc6b6;
+  --color-panel-muted: #a3a391;
+  --color-panel-line: #5d7060;
+  --color-panel-accent: #add592;
   --color-footer: #0b1410;
   --color-footer-ink: #eae5d8;
   --color-scrim: #070b08;
   --color-scrim-ink: #f4efe6;
   --color-paper: #f4efe6;
+  --color-eyebrow-line: currentColor;
 
   --ui-primary: var(--color-accent);
   --ui-text-dimmed: var(--color-muted);

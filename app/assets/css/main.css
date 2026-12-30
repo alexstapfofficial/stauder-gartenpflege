@@ -22,31 +22,40 @@
   --color-ink-soft: #4a5649;
   --color-muted: #4a4640;
   --color-line: #d8cfbd;
-  --color-accent: #2e4a2b;
+  --color-accent: var(--color-primary-600);
   --color-accent-soft: #5b7a4b;
   --color-accent-ink: #f4efe6;
   --color-cream: #faf6ee;
   --color-sun: #d4a94a;
 
   /* Flächen, die im Darkmode eigene Farben bekommen (Light = bisherige Werte) */
-  --color-band: #2e4a2b;
+  --color-band: var(--color-primary-600);
   --color-band-ink: #f4efe6;
   --color-band-accent: #f4efe6;
-  --color-band-accent-ink: #2e4a2b;
-  --color-footer: #2e4a2b;
+  --color-band-accent-ink: var(--color-primary-600);
+  --color-panel: var(--color-primary-600);
+  --color-panel-ink: #f4efe6;
+  --color-panel-muted: #d8cfbd;
+  --color-panel-line: #7f9a75;
+  --color-panel-accent: #f4efe6;
+  --color-footer: var(--color-primary-600);
   --color-footer-ink: #f4efe6;
   --color-scrim: #1d2a22;
   --color-scrim-ink: #f4efe6;
   --color-paper: #faf6ee;
 
+  /* Linie vor den Abschnittslabels; im Darkmode in der Farbe des Labels */
+  --color-eyebrow-line: #d4a94a;
+
+  /* 600 ist das Primärgrün des Hellmodus: Flächen, Buttons, Logo (logo.svg) und Footer */
   --color-primary-50: #f4efe6;
   --color-primary-100: #ebe4d6;
   --color-primary-200: #d8cfbd;
   --color-primary-300: #c4b89e;
   --color-primary-400: #a09072;
   --color-primary-500: #5b7a4b;
-  --color-primary-600: #2e4a2b;
-  --color-primary-700: #243c22;
+  --color-primary-600: #2b382e;
+  --color-primary-700: #243027;
   --color-primary-800: #1d2a22;
   --color-primary-900: #141e18;
   --color-primary-950: #0a0f0c;
@@ -76,6 +85,7 @@ body {
   color-scheme: light dark;
   --color-muted: #4a4640;
   --ui-text-muted: #4a4640;
+  --ui-primary: var(--color-accent);
 }
 
 /* Eyebrow label with leading line */
@@ -94,8 +104,13 @@ body {
   content: "";
   width: 18px;
   height: 1px;
-  background: currentColor;
+  background: var(--color-eyebrow-line);
   flex-shrink: 0;
+}
+
+/* Ohne Goldlinie, für Links außerhalb der Startseite */
+.eyebrow-plain::before {
+  background: currentColor;
 }
 
 /* Sun/gold variant for dark section backgrounds */
@@ -116,11 +131,17 @@ body {
   font-style: italic;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   color: var(--color-accent);
+  /* Gold ist als Schrift auf hellem Grund kaum lesbar, daher nur als Linie */
+  text-decoration: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
 }
 
 /* Im Darkmode heben sich Schlagwörter in Gold ab, wie im Kontaktbereich */
 .dark .display em {
   color: var(--color-sun);
+  text-decoration: none;
 }
 
 /* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>)
@@ -145,11 +166,17 @@ body {
   --color-band-ink: #eae5d8;
   --color-band-accent: #add592;
   --color-band-accent-ink: #0e140f;
+  --color-panel: #2b382e;
+  --color-panel-ink: #cbc6b6;
+  --color-panel-muted: #a3a391;
+  --color-panel-line: #5d7060;
+  --color-panel-accent: #add592;
   --color-footer: #0b1410;
   --color-footer-ink: #eae5d8;
   --color-scrim: #070b08;
   --color-scrim-ink: #f4efe6;
   --color-paper: #f4efe6;
+  --color-eyebrow-line: currentColor;
 
   --ui-primary: var(--color-accent);
   --ui-text-dimmed: var(--color-muted);

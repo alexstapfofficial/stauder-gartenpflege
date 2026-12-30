@@ -7,10 +7,10 @@ defineProps<{
 </script>
 
 <template>
-  <div class="group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-line transition-colors duration-300 hover:bg-accent/5 cursor-default">
+  <div class="group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-panel-line transition-colors duration-300 hover:bg-panel-accent/5 cursor-default">
     <!-- Botanical corner: appears on hover -->
     <div
-      class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-accent pointer-events-none"
+      class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-panel-accent pointer-events-none"
       aria-hidden="true"
     >
       <svg
@@ -29,13 +29,13 @@ defineProps<{
       </svg>
     </div>
 
-    <span class="font-mono text-[11px] tracking-[0.16em] text-muted">{{ number }}</span>
+    <span class="font-mono text-[11px] tracking-[0.16em] text-panel-muted">{{ number }}</span>
 
-    <h3 class="display text-[2rem] text-ink dark:text-sun mt-[18px] mb-[10px]">
+    <h3 class="display text-[2rem] text-sun mt-[18px] mb-[10px]">
       {{ title }}
     </h3>
 
-    <div class="text-[14.5px] leading-relaxed text-ink-soft mb-[18px]">
+    <div class="text-[14.5px] leading-relaxed text-panel-ink mb-[18px]">
       <slot />
     </div>
 
@@ -43,7 +43,7 @@ defineProps<{
       <span
         v-for="tag in tags"
         :key="tag"
-        class="font-mono text-[10px] uppercase tracking-[0.12em] px-[10px] py-[5px] rounded-full border border-line text-ink-soft"
+        class="font-mono text-[10px] uppercase tracking-[0.12em] px-[10px] py-[5px] rounded-full border border-panel-line text-panel-ink"
       >
         {{ tag }}
       </span>

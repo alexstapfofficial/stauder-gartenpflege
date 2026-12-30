@@ -9,6 +9,7 @@
 | ID | Feature | Status | Ordner |
 |---|---|---|---|
 | PROJ-1 | Einwilligung für Web-Analytics | Roadmap | |
+| PROJ-2 | Logo-Intro | Planned | features/PROJ-2-logo-intro/ |
 
 ### PROJ-1 im Kern
 
@@ -35,7 +36,7 @@ Risiko, weil die Seite live ist.
 
 ## Nächste freie ID
 
-`PROJ-2`
+`PROJ-3`
 
 ## Bestand (bereits gebaut, ohne ID)
 

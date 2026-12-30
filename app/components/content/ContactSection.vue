@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 <template>
   <footer
     id="kontakt"
-    class="relative overflow-hidden bg-footer text-footer-ink mt-20 rounded-t-[40px] pt-20 pb-10"
+    class="relative overflow-hidden bg-footer text-footer-ink mt-16 lg:mt-24 rounded-t-[40px] pt-20 pb-10"
   >
     <!-- Botanical: fern top-right -->
     <div

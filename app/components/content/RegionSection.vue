@@ -6,7 +6,7 @@
 <template>
   <section
     id="einzugsgebiet"
-    class="relative py-20 lg:py-28"
+    class="relative py-16 lg:py-24"
   >
     <!-- Botanical: fern top-right -->
     <div
@@ -120,11 +120,11 @@
     </div>
 
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-x-15 lg:gap-y-0 lg:items-center">
+      <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1.1fr_1fr] lg:gap-x-16 lg:gap-y-0 lg:items-center">
         <!-- Heading (mobile: first, desktop: top-right) -->
         <div class="order-1 lg:col-start-2 lg:row-start-1">
           <span class="eyebrow"><slot name="eyebrow" /></span>
-          <h2 class="display text-4xl lg:text-5xl text-ink mt-4">
+          <h2 class="display text-4xl lg:text-5xl text-ink mt-5">
             <slot name="headline" />
           </h2>
         </div>

@@ -9,7 +9,7 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
 </script>
 
 <template>
-  <section class="relative pt-20 pb-24 lg:pt-28 lg:pb-32 bg-bg overflow-x-hidden">
+  <section class="relative pt-20 pb-16 lg:pt-28 lg:pb-24 bg-bg overflow-x-hidden">
     <!-- Blobs clipped to section -->
     <div
       class="absolute inset-0 pointer-events-none"
@@ -171,7 +171,7 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
         </div>
 
         <!-- Body text (mobile: third, desktop: col-1 row-2) -->
-        <div class="order-3 lg:col-start-1 lg:row-start-2 lg:pt-0">
+        <div class="order-3 lg:col-start-1 lg:row-start-2 pt-6 lg:pt-0">
           <em class="display text-5xl lg:text-6xl xl:text-7xl text-ink block mb-6">
             <slot name="headline-italic" />
           </em>

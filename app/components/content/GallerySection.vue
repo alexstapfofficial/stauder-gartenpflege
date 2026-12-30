@@ -6,7 +6,7 @@
 <template>
   <section
     id="galerie"
-    class="relative py-20 lg:py-28"
+    class="relative py-16 lg:py-24"
   >
     <!-- Botanical: leaf top-right -->
     <div
@@ -36,15 +36,15 @@
 
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Section header: eyebrow left, headline + lead right -->
-      <div class="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-15 items-end mb-16 lg:mb-18">
+      <div class="grid lg:grid-cols-[1fr_2fr] gap-5 lg:gap-16 items-end mb-10 lg:mb-16">
         <div>
           <span class="eyebrow"><slot name="eyebrow" /></span>
         </div>
         <div>
-          <h2 class="display text-4xl lg:text-5xl text-ink mb-4">
+          <h2 class="display text-4xl lg:text-5xl text-ink mb-5">
             <slot name="headline" />
           </h2>
-          <div class="text-[17px] leading-relaxed text-ink-soft lg:ml-auto lg:max-w-130">
+          <div class="text-[17px] leading-relaxed text-ink-soft max-w-lg">
             <slot name="lead" />
           </div>
         </div>

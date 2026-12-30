@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-center gap-4.5 my-10 text-accent opacity-50">
+    <div class="flex items-center justify-center gap-4.5 text-accent opacity-50">
       <!-- Line left -->
       <div class="flex-1 max-w-35 h-px bg-current opacity-40" />
 

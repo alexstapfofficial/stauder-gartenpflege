@@ -8,11 +8,11 @@
 <template>
   <section
     id="ueber-mich"
-    class="py-20 lg:py-28"
+    class="py-16 lg:py-24"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Equal-height columns: the portrait stretches to the text height on desktop -->
-      <div class="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-stretch">
+      <div class="grid lg:grid-cols-[5fr_7fr] gap-14 lg:gap-20 items-stretch">
         <!-- Left: portrait -->
         <div class="relative">
           <div class="relative mx-auto lg:mx-0 max-w-sm lg:h-full">
@@ -53,12 +53,12 @@
           </h2>
 
           <blockquote class="pl-6 mb-8 border-l-2 border-accent">
-            <div class="font-display text-xl lg:text-2xl italic leading-snug text-ink">
+            <div class="font-display text-xl lg:text-2xl italic leading-snug text-ink [&_p]:inline">
               „<slot name="quote" />"
             </div>
           </blockquote>
 
-          <div class="space-y-4 text-[17px] leading-relaxed text-ink-soft">
+          <div class="flex flex-col gap-5 text-[17px] leading-relaxed text-ink-soft">
             <slot name="content" />
           </div>
         </div>

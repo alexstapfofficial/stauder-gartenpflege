@@ -6,10 +6,10 @@
 <template>
   <section
     id="ablauf"
-    class="py-20 lg:py-28"
+    class="py-16 lg:py-24"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="relative bg-band overflow-hidden rounded-[40px] px-10 py-16 lg:px-15 lg:py-25">
+      <div class="relative bg-band overflow-hidden rounded-[40px] px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
         <!-- Botanical: vine top-right -->
         <div
           class="pointer-events-none absolute top-5 right-10 w-36 h-44 text-band-ink opacity-20 rotate-12"
@@ -163,15 +163,15 @@
         </div>
 
         <!-- Section header: eyebrow left, headline + lead right -->
-        <div class="grid lg:grid-cols-[1fr_2fr] gap-10 lg:gap-15 items-end mb-16 lg:mb-18">
+        <div class="grid lg:grid-cols-[1fr_2fr] gap-5 lg:gap-16 items-end mb-10 lg:mb-16">
           <div>
             <span class="eyebrow eyebrow-sun"><slot name="eyebrow" /></span>
           </div>
           <div>
-            <h2 class="display text-4xl lg:text-5xl mb-4 text-band-ink">
+            <h2 class="display text-4xl lg:text-5xl mb-5 text-band-ink">
               <slot name="headline" />
             </h2>
-            <div class="text-[17px] leading-relaxed text-band-ink/80">
+            <div class="text-[17px] leading-relaxed text-band-ink/80 max-w-lg">
               <slot name="lead" />
             </div>
           </div>
@@ -184,7 +184,7 @@
             style="background: repeating-linear-gradient(90deg, var(--color-band-ink) 0 6px, transparent 6px 14px)"
             aria-hidden="true"
           />
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
             <slot name="steps" />
           </div>
         </div>

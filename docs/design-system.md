@@ -82,9 +82,13 @@ darunter Fließtext in Inter.
 
 - **Radien:** Karten `rounded-[40px]`, Kacheln und Bilder `rounded-xl`,
   Buttons und Tags `rounded-full`. Der Footer hat oben `rounded-t-[40px]`.
-- **Sektionsrhythmus:** `py-28` (112 px) als Normalmaß. Die Leistungssektion
-  liegt mit 96 px bewusst darunter, weil sich dort Sektion, Cremekarte und
-  Kachel ineinander stapeln.
+- **Sektionsrhythmus:** `py-16 lg:py-24` (64 / 96 px) für alle Sektionen. Der
+  botanische Trenner bringt keinen eigenen Außenabstand mit, der Footer hält
+  mit `mt-16 lg:mt-24` denselben Takt.
+- **Sektionskopf:** `gap-5 lg:gap-16`, darunter `mb-10 lg:mb-16`; Überschrift
+  zu Einleitung `mb-5`, Einleitung höchstens `max-w-lg`.
+- **Zeilenhöhe:** Fließtext `leading-relaxed` an der umgebenden Komponente.
+  Absätze aus Nuxt Content erben sie (`app.config.ts`).
 - **Inhaltsbreite:** `mx-auto max-w-6xl px-4 sm:px-6 lg:px-8`.
 - **Breakpoint „mobil":** unter **1024 px** (`lg`). Gilt einheitlich für den
   Scroll-Wipe in der Galerie und für den WhatsApp-CTA im Hero.

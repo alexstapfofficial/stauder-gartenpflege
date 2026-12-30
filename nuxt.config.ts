@@ -7,16 +7,16 @@ export default defineNuxtConfig({
     '@nuxt/image'
   ],
 
+  devtools: {
+    enabled: true
+  },
+
   app: {
     head: {
       meta: [
         { name: 'color-scheme', content: 'light dark' }
       ]
     }
-  },
-
-  devtools: {
-    enabled: true
   },
 
   css: ['~/assets/css/main.css'],
@@ -32,6 +32,25 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: '2025-01-15',
+
+  vite: {
+    build: {
+      modulePreload: {
+        resolveDependencies: (_filename, deps) => {
+          return deps.filter(dep => !dep.includes('sqlite'))
+        }
+      }
+    }
+  },
+
+  eslint: {
+    config: {
+      stylistic: {
+        commaDangle: 'never',
+        braceStyle: '1tbs'
+      }
+    }
+  },
 
   // @nuxt/fonts wird von Nuxt UI registriert; die Zuweisung erfolgt über --font-* in main.css
   fonts: {
@@ -56,24 +75,5 @@ export default defineNuxtConfig({
       xl: 1200
     },
     quality: 70
-  },
-
-  vite: {
-    build: {
-      modulePreload: {
-        resolveDependencies: (_filename, deps) => {
-          return deps.filter(dep => !dep.includes('sqlite'))
-        }
-      }
-    }
-  },
-
-  eslint: {
-    config: {
-      stylistic: {
-        commaDangle: 'never',
-        braceStyle: '1tbs'
-      }
-    }
   }
 })

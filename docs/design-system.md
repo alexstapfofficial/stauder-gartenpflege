@@ -1,0 +1,114 @@
+# Design-System – Stauder Gartenpflege
+
+> Aus dem bestehenden Code abgeleitet, nicht neu erfunden. Die Wahrheit steht
+> in `app/assets/css/main.css`; dieses Dokument erklärt, **warum** die Werte
+> so sind und wann man welchen nimmt.
+
+## Haltung
+
+Handwerk, nicht Hochglanz. Die Seite soll aussehen wie ein sorgfältig
+gepflegter Garten im Spätsommer: warm, ruhig, etwas altmodisch in der
+Typografie, ohne Agentur-Glätte. Gegenentwurf zu Stockfoto-Blau und
+Bauunternehmer-Orange.
+
+Ein Adjektiv: **bodenständig**.
+
+## Farben
+
+Alle Farben sind Tailwind-v4-Tokens in `@theme static`. **Nie Hex-Werte im
+Markup** — immer `bg-bg`, `text-ink`, `border-line` und so weiter.
+
+### Hellmodus
+
+| Token | Wert | Verwendung |
+|---|---|---|
+| `bg` | `#f4efe6` | Seitenhintergrund, warmes Creme |
+| `bg-soft` | `#ebe4d6` | leicht abgesetzte Flächen |
+| `cream` | `#faf6ee` | Karten auf dem Hintergrund (Leistungen) |
+| `ink` | `#1d2a22` | Fließtext und Überschriften |
+| `ink-soft` | `#4a5649` | Sekundärtext |
+| `muted` | `#4a4640` | Labels, Nummern, Monospace-Kleinkram |
+| `line` | `#d8cfbd` | Trennlinien, Rahmen, Tag-Umrandungen |
+| `accent` | `#2e4a2b` | Dunkelgrün: Buttons, Hervorhebungen |
+| `accent-soft` | `#5b7a4b` | hellere Akzentvariante |
+| `accent-ink` | `#f4efe6` | Text **auf** Akzentflächen |
+| `sun` | `#d4a94a` | sparsamer Goldakzent (kursive Wörter) |
+| `band` / `band-ink` | `#2e4a2b` / `#f4efe6` | dunkelgrünes Band (Ablauf-Abschnitt) |
+| `footer` / `footer-ink` | `#2e4a2b` / `#f4efe6` | Footer |
+| `scrim` / `scrim-ink` | `#1d2a22` / `#f4efe6` | Überlagerungen auf Bildern |
+| `paper` | `#faf6ee` | Aufkleber und Karten über Bildern |
+
+### Dunkelmodus
+
+`.dark` auf `<html>`, gesetzt von `@nuxtjs/color-mode`. Bis zum ersten Klick
+auf den Schalter gilt die Systemeinstellung.
+
+Die Dunkelwerte sind **nicht** invertierte Hellwerte. Zwei Regeln, die beim
+Überarbeiten erarbeitet wurden und die man nicht brechen sollte:
+
+1. **Flächen bilden eine Helligkeitsleiter**: `bg` (`#161e18`) < `bg-soft`
+   (`#202b22`) < `cream` (`#2b382e`). Ohne diese Staffelung verschwimmt
+   alles zu einer Fläche — gemessener Flächenkontrast 1,39 statt vorher 1,12.
+2. **`line` (`#5d7060`) ist bewusst deutlich heller als jede Fläche.** Sonst
+   verschwinden Trennlinien und Tag-Rahmen ganz. Tag-Rahmen-Kontrast 2,31.
+
+Akzent im Dunkelmodus ist das helle Grün `#add592` mit dunklem `accent-ink`
+`#0e140f` — das dunkle Grün des Hellmodus wäre unsichtbar.
+
+### Kontrast-Schuld
+
+Der **Hellmodus** hat mit 1,06 Flächenkontrast (`cream` gegen `bg`) und 1,43
+bei den Rahmen schwächere Werte als der Dunkelmodus vor seiner
+Überarbeitung. Bisher bewusst nicht angefasst, weil nur der Dunkelmodus
+beanstandet wurde. Bekannte Schuld, kein Versehen.
+
+## Typografie
+
+| Token | Schrift | Verwendung |
+|---|---|---|
+| `--font-display` | Instrument Serif | Überschriften, große Zahlen |
+| `--font-sans` | Geist 400–700 | Fließtext |
+| `--font-script` | Fraunces 100–900, kursiv | hervorgehobene Wörter in Überschriften |
+| `--font-signature` | Great Vibes | Unterschrift im Über-mich-Teil |
+| `--font-mono` | Geist Mono (lokal) | Eyebrows, Nummern, Tags — immer `uppercase` mit weitem `tracking` |
+
+Das wiederkehrende Muster einer Sektion: Monospace-Eyebrow in Versalien,
+darunter eine Serifen-Überschrift mit **einem** kursiven Wort in Fraunces,
+darunter Fließtext in Geist.
+
+`font-display: swap` — Text ist sofort lesbar, auch bevor die Schrift da ist.
+
+## Form und Raum
+
+- **Radien:** Karten `rounded-[40px]`, Kacheln und Bilder `rounded-xl`,
+  Buttons und Tags `rounded-full`. Der Footer hat oben `rounded-t-[40px]`.
+- **Sektionsrhythmus:** `py-16 lg:py-24` (64 / 96 px) für alle Sektionen. Der
+  botanische Trenner bringt keinen eigenen Außenabstand mit, der Footer hält
+  mit `mt-16 lg:mt-24` denselben Takt.
+- **Sektionskopf:** `gap-5 lg:gap-16`, darunter `mb-10 lg:mb-16`; Überschrift
+  zu Einleitung `mb-5`, Einleitung höchstens `max-w-lg`.
+- **Zeilenhöhe:** Fließtext `leading-relaxed` an der umgebenden Komponente.
+  Absätze aus Nuxt Content erben sie (`app.config.ts`).
+- **Inhaltsbreite:** `mx-auto max-w-6xl px-4 sm:px-6 lg:px-8`.
+- **Breakpoint „mobil":** unter **1024 px** (`lg`). Gilt einheitlich für den
+  Scroll-Wipe in der Galerie und für den WhatsApp-CTA im Hero.
+- **Bilder:** Galerie-Kacheln `aspect-4/5`. Vorher-Nachher-Paare müssen
+  **beide auf 4:5 vorliegen und aufeinander registriert sein**, sonst zeigt
+  der Wipe zwei verschiedene Gärten statt eines veränderten.
+
+## Botanische Deko
+
+Handgezeichnete SVG-Ranken als absolut positionierte Elemente mit
+`opacity-[0.08]`, immer `pointer-events-none` und `aria-hidden="true"`. Sie
+sind Textur, nie Information. Im Zweifel weglassen — der Farn hinter dem
+Hero-CTA ist genau deshalb entfernt worden.
+
+## Navigation
+
+Eigenbau, kein Nuxt-UI-Bestandteil: Leiste 64 px hoch, in der Mitte ein
+96-px-Logo, das auf einem Halbkreis (128 × 64, Radius 64) nach unten aus der
+Leiste hängt. Logo und Halbkreis sind konzentrisch zur Unterkante der
+Leiste, daraus ergibt sich ringsum gleichmäßig 16 px Luft. Die Haarlinie
+unter der Leiste ist an der Ansatzstelle unterbrochen.
+
+Im Dunkelmodus wird das Logo über `dark:brightness-0 dark:invert` weiß.

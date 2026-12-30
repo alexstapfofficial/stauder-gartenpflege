@@ -6,8 +6,9 @@ export default defineAppConfig({
     },
     prose: {
       p: {
-        base: 'leading-none my-0'
+        // Zeilenhöhe kommt aus der umgebenden Komponente, nicht aus Nuxt UI
+        base: 'leading-[inherit] my-0'
       }
-    },
+    }
   }
 })

@@ -1,0 +1,10 @@
+{
+  "install": "npx -y pnpm@10.33.0 install --frozen-lockfile",
+  "dev": "npm run dev -- --port $PORT --host 0.0.0.0",
+  "preview": "NODE_OPTIONS=--max-old-space-size=2800 npm run build && HOST=0.0.0.0 PORT=$PORT node .output/server/index.mjs",
+  "checks": {
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "build": "NODE_OPTIONS=--max-old-space-size=2800 npm run build"
+  }
+}

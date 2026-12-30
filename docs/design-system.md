@@ -113,4 +113,5 @@ Leiste hängt. Logo und Halbkreis sind konzentrisch zur Unterkante der
 Leiste, daraus ergibt sich ringsum gleichmäßig 16 px Luft. Die Haarlinie
 unter der Leiste ist an der Ansatzstelle unterbrochen.
 
-Im Dunkelmodus wird das Logo über `dark:brightness-0 dark:invert` weiß.
+Im Dunkelmodus ist das Logo einfarbig golden (`sun`): Das SVG dient als Maske
+über einer `bg-sun`-Fläche.

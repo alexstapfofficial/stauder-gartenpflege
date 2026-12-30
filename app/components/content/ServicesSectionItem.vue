@@ -9,9 +9,22 @@ defineProps<{
 <template>
   <div class="group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-line transition-colors duration-300 hover:bg-accent/5 cursor-default">
     <!-- Botanical corner: appears on hover -->
-    <div class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-accent pointer-events-none" aria-hidden="true">
-      <svg viewBox="0 0 60 90" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-        <path d="M30 88 C 8 70, 4 40, 30 4 C 56 40, 52 70, 30 88 Z" fill="currentColor" fill-opacity=".3" />
+    <div
+      class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-accent pointer-events-none"
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 60 90"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      >
+        <path
+          d="M30 88 C 8 70, 4 40, 30 4 C 56 40, 52 70, 30 88 Z"
+          fill="currentColor"
+          fill-opacity=".3"
+        />
         <path d="M30 86 V 10 M30 30 L 44 22 M30 30 L 16 22 M30 50 L 48 42 M30 50 L 12 42 M30 68 L 44 62 M30 68 L 16 62" />
       </svg>
     </div>

@@ -60,11 +60,17 @@ const mobileMenuOpen = ref(false)
               :aria-expanded="mobileMenuOpen"
               @click="mobileMenuOpen = !mobileMenuOpen"
             >
-              <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-5 h-5" />
+              <UIcon
+                :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+                class="w-5 h-5"
+              />
             </button>
 
             <!-- Centre: reserves the badge width so both sides stay clear of it -->
-            <div class="w-32" aria-hidden="true" />
+            <div
+              class="w-32"
+              aria-hidden="true"
+            />
 
             <!-- Right: remaining links, phone, CTA (desktop) / call button (mobile) -->
             <div class="hidden lg:flex items-center justify-end gap-6">
@@ -97,13 +103,19 @@ const mobileMenuOpen = ref(false)
               class="lg:hidden justify-self-end p-2 rounded-lg text-accent"
               aria-label="Per WhatsApp schreiben"
             >
-              <UIcon name="i-simple-icons-whatsapp" class="w-5 h-5" />
+              <UIcon
+                name="i-simple-icons-whatsapp"
+                class="w-5 h-5"
+              />
             </a>
           </div>
         </div>
 
         <!-- Bottom hairline, interrupted where the semicircle attaches -->
-        <div class="absolute inset-x-0 bottom-0 flex" aria-hidden="true">
+        <div
+          class="absolute inset-x-0 bottom-0 flex"
+          aria-hidden="true"
+        >
           <div class="flex-1 h-px bg-line" />
           <div class="w-32 shrink-0" />
           <div class="flex-1 h-px bg-line" />

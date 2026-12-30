@@ -37,12 +37,18 @@ function select(value: string): void {
           : 'text-muted hover:text-ink'"
         @click="select(mode.value)"
       >
-        <UIcon :name="mode.icon" class="w-4 h-4" />
+        <UIcon
+          :name="mode.icon"
+          class="w-4 h-4"
+        />
       </button>
     </div>
 
     <template #fallback>
-      <div class="h-8 w-16 rounded-full border border-line" aria-hidden="true" />
+      <div
+        class="h-8 w-16 rounded-full border border-line"
+        aria-hidden="true"
+      />
     </template>
   </ClientOnly>
 </template>

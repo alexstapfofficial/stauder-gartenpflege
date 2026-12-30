@@ -8,6 +8,6 @@ export default defineAppConfig({
       p: {
         base: 'leading-none my-0'
       }
-    },
+    }
   }
 })

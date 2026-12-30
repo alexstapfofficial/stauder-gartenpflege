@@ -105,7 +105,10 @@ function startDrag() {
       @touchstart.prevent="startDrag"
     >
       <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-cream">
-        <UIcon name="i-lucide-chevrons-left-right" class="w-4 h-4 text-accent" />
+        <UIcon
+          name="i-lucide-chevrons-left-right"
+          class="w-4 h-4 text-accent"
+        />
       </div>
     </div>
 
@@ -126,8 +129,15 @@ function startDrag() {
       class="absolute bottom-0 inset-x-0 p-4 z-10"
       style="background: linear-gradient(to top, color-mix(in oklab, var(--color-scrim) 80%, transparent) 0%, transparent 100%);"
     >
-      <p class="text-sm font-semibold font-display text-scrim-ink">{{ title }}</p>
-      <p v-if="location" class="text-xs text-scrim-ink/70">{{ location }}</p>
+      <p class="text-sm font-semibold font-display text-scrim-ink">
+        {{ title }}
+      </p>
+      <p
+        v-if="location"
+        class="text-xs text-scrim-ink/70"
+      >
+        {{ location }}
+      </p>
     </div>
   </div>
 </template>

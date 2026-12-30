@@ -11,7 +11,10 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
 <template>
   <section class="relative pt-20 pb-24 lg:pt-28 lg:pb-32 bg-bg overflow-x-hidden">
     <!-- Blobs clipped to section -->
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div
+      class="absolute inset-0 pointer-events-none"
+      aria-hidden="true"
+    >
       <div class="blob blob-1" />
     </div>
 
@@ -21,12 +24,35 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
       style="top: 120px; right: -10px; width: 100px; height: 130px; --rot: 18deg; opacity: 0.15;"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <svg
+        viewBox="0 0 100 200"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      >
         <path d="M50 200 C 50 140, 48 90, 52 20" />
-        <path d="M52 40 C 72 30, 82 38, 86 52 C 72 56, 60 50, 52 40 Z" fill="currentColor" fill-opacity=".35" />
-        <path d="M50 70 C 30 62, 18 70, 14 84 C 30 88, 42 82, 50 70 Z" fill="currentColor" fill-opacity=".35" />
-        <path d="M51 100 C 70 94, 82 102, 84 116 C 70 118, 60 112, 51 100 Z" fill="currentColor" fill-opacity=".35" />
-        <path d="M50 130 C 32 122, 20 130, 18 144 C 32 148, 44 142, 50 130 Z" fill="currentColor" fill-opacity=".35" />
+        <path
+          d="M52 40 C 72 30, 82 38, 86 52 C 72 56, 60 50, 52 40 Z"
+          fill="currentColor"
+          fill-opacity=".35"
+        />
+        <path
+          d="M50 70 C 30 62, 18 70, 14 84 C 30 88, 42 82, 50 70 Z"
+          fill="currentColor"
+          fill-opacity=".35"
+        />
+        <path
+          d="M51 100 C 70 94, 82 102, 84 116 C 70 118, 60 112, 51 100 Z"
+          fill="currentColor"
+          fill-opacity=".35"
+        />
+        <path
+          d="M50 130 C 32 122, 20 130, 18 144 C 32 148, 44 142, 50 130 Z"
+          fill="currentColor"
+          fill-opacity=".35"
+        />
       </svg>
     </div>
 
@@ -36,21 +62,60 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
       style="top: -10px; right: 46%; width: 140px; height: 80px; transform: rotate(-12deg); opacity: 0.10;"
       aria-hidden="true"
     >
-      <svg viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+      <svg
+        viewBox="0 0 160 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        stroke="currentColor"
+        stroke-width="1.3"
+        stroke-linecap="round"
+      >
         <path d="M4 50 C 30 20, 60 80, 90 40 C 110 10, 140 60, 156 30" />
-        <g fill="currentColor" fill-opacity=".3">
-          <ellipse cx="20" cy="38" rx="8" ry="3.5" transform="rotate(-30 20 38)" />
-          <ellipse cx="50" cy="62" rx="9" ry="3.5" transform="rotate(25 50 62)" />
-          <ellipse cx="80" cy="40" rx="8" ry="3.5" transform="rotate(-15 80 40)" />
-          <ellipse cx="110" cy="34" rx="8" ry="3.5" transform="rotate(-30 110 34)" />
-          <ellipse cx="140" cy="52" rx="9" ry="3.5" transform="rotate(25 140 52)" />
+        <g
+          fill="currentColor"
+          fill-opacity=".3"
+        >
+          <ellipse
+            cx="20"
+            cy="38"
+            rx="8"
+            ry="3.5"
+            transform="rotate(-30 20 38)"
+          />
+          <ellipse
+            cx="50"
+            cy="62"
+            rx="9"
+            ry="3.5"
+            transform="rotate(25 50 62)"
+          />
+          <ellipse
+            cx="80"
+            cy="40"
+            rx="8"
+            ry="3.5"
+            transform="rotate(-15 80 40)"
+          />
+          <ellipse
+            cx="110"
+            cy="34"
+            rx="8"
+            ry="3.5"
+            transform="rotate(-30 110 34)"
+          />
+          <ellipse
+            cx="140"
+            cy="52"
+            rx="9"
+            ry="3.5"
+            transform="rotate(25 140 52)"
+          />
         </g>
       </svg>
     </div>
 
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-x-16 lg:gap-y-0 lg:items-start">
-
         <!-- Heading (mobile: first, desktop: col-1 row-1) -->
         <div class="order-1 lg:col-start-1 lg:row-start-1">
           <div class="mb-6">
@@ -98,7 +163,9 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
               style="transform: rotate(3deg); max-width: 180px;"
             >
               <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1.5">Ohne Chemie</span>
-              <p class="font-display text-lg leading-tight text-ink">Sanft für<br>Natur & Garten</p>
+              <p class="font-display text-lg leading-tight text-ink">
+                Sanft für<br>Natur & Garten
+              </p>
             </div>
           </div>
         </div>
@@ -148,7 +215,6 @@ const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-
             <slot name="stats" />
           </div>
         </div>
-
       </div>
     </div>
   </section>

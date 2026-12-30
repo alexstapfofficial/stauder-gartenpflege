@@ -6,11 +6,13 @@
 </script>
 
 <template>
-  <section id="ueber-mich" class="py-20 lg:py-28">
+  <section
+    id="ueber-mich"
+    class="py-20 lg:py-28"
+  >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Equal-height columns: the portrait stretches to the text height on desktop -->
       <div class="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20 items-stretch">
-
         <!-- Left: portrait -->
         <div class="relative">
           <div class="relative mx-auto lg:mx-0 max-w-sm lg:h-full">
@@ -31,7 +33,13 @@
 
             <!-- Circular logo sticker -->
             <div class="absolute -bottom-5 -right-5 lg:-right-8 w-28 h-28 rounded-full bg-paper border border-line shadow-md flex items-center justify-center p-3 overflow-hidden">
-              <img src="/img/logo.svg" alt="" class="w-full h-full object-contain" aria-hidden="true" loading="lazy" />
+              <img
+                src="/img/logo.svg"
+                alt=""
+                class="w-full h-full object-contain"
+                aria-hidden="true"
+                loading="lazy"
+              >
             </div>
           </div>
         </div>
@@ -54,7 +62,6 @@
             <slot name="content" />
           </div>
         </div>
-
       </div>
     </div>
   </section>

@@ -2,7 +2,7 @@
 const route = useRoute()
 
 const { data: page } = await useAsyncData(`content-${route.path}`, () =>
-  queryCollection('home').path(route.path).first(),
+  queryCollection('home').path(route.path).first()
 )
 
 if (!page.value) {
@@ -11,10 +11,13 @@ if (!page.value) {
 
 useSeoMeta({
   title: page.value?.title,
-  description: page.value?.description,
+  description: page.value?.description
 })
 </script>
 
 <template>
-  <ContentRenderer v-if="page" :value="page" />
+  <ContentRenderer
+    v-if="page"
+    :value="page"
+  />
 </template>

@@ -34,15 +34,24 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2025-01-15',
 
+  // @nuxt/fonts wird von Nuxt UI registriert; die Zuweisung erfolgt über --font-sans in main.css
+  fonts: {
+    families: [
+      {
+        name: 'Geist',
+        provider: 'google',
+        weights: ['400 700'],
+        styles: ['normal'],
+        subsets: ['latin', 'latin-ext']
+      }
+    ]
+  },
 
   googleFonts: {
     families: {
       Fraunces: {
         wght: '100..900',
         ital: '100..900'
-      },
-      Inter: {
-        wght: '300..700'
       },
       'Instrument Serif': {
         wght: '400',

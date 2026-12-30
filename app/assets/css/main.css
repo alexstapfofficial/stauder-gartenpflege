@@ -10,7 +10,7 @@
 }
 
 @theme static {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
   --font-display: 'Instrument Serif', Georgia, serif;
   --font-script: 'Fraunces', Georgia, serif;
   --font-signature: 'Great Vibes', cursive;

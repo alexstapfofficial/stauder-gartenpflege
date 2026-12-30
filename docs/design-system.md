@@ -55,7 +55,8 @@ Die Dunkelwerte sind **nicht** invertierte Hellwerte. Zwei Regeln, die beim
 Akzent im Dunkelmodus ist das helle Grün `#add592` mit dunklem `accent-ink`
 `#0e140f` — das dunkle Grün des Hellmodus wäre unsichtbar.
 Kursive Wörter in Überschriften sind im Dunkelmodus golden (`sun`), im
-Hellmodus bleiben sie `accent`.
+Hellmodus bleiben sie `accent`. Ebenso golden sind im Dunkelmodus die
+Teilüberschriften der Leistungskarten; im Hellmodus bleiben sie `ink`.
 
 ### Kontrast-Schuld
 

@@ -118,6 +118,11 @@ body {
   color: var(--color-accent);
 }
 
+/* Im Darkmode heben sich Schlagwörter in Gold ab, wie im Kontaktbereich */
+.dark .display em {
+  color: var(--color-sun);
+}
+
 /* Darkmode – folgt der Systemeinstellung (Nuxt UI Color Mode setzt .dark auf <html>)
    Flächen bilden eine Helligkeitsleiter (bg < bg-soft < cream), damit Karten und
    Panels sich vom Hintergrund abheben; die Rahmenfarbe ist bewusst deutlich heller

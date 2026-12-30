@@ -7,7 +7,7 @@ const { chromium } = require('playwright')
 
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000'
 const LOGO_LINK = 'Stauder Gartenpflege – zur Startseite'
-const LOGO_GREEN = [26, 73, 34]
+const LOGO_GREEN = [43, 56, 46]
 const WHITE = [255, 255, 255]
 const VIEWPORTS = { desktop: { width: 1280, height: 800 }, mobil: { width: 375, height: 800 } }
 /** Mindestanzahl Pixel, ab der eine Farbe als sichtbar gilt (Logo: 96 × 96 px). */
@@ -62,7 +62,7 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     assert.ok(count(sun) >= MIN_PIXELS, `nur ${count(sun)} goldene Pixel`)
   })
 
-  test(`light, ${name}: Logo behält seine Originalfarben`, async () => {
+  test(`light, ${name}: Logo ist im Primärgrün`, async () => {
     const { sun, count } = await readLogo('light', viewport)
     assert.equal(count(sun), 0, 'keine goldenen Pixel')
     assert.ok(count(LOGO_GREEN) >= MIN_PIXELS, `nur ${count(LOGO_GREEN)} grüne Pixel`)

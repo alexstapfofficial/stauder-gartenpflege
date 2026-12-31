@@ -34,3 +34,8 @@ Nein, es entsteht nur ein Bericht.
 ## Decision Log
 - **Entscheidung:** Belegbilder im Feature-Ordner | **Alternative:** nur Links zu hochgeladenen Bildern | **Abwägung:** Der Bericht bleibt auch später vollständig, das Repo wächst dafür leicht (2026-12-31)
 - **Entscheidung:** keine dauerhaften Tests | **Alternative:** Prüfskripte unter `tests/` ablegen | **Abwägung:** AK-11 schließt Änderungen außerhalb des Feature-Ordners aus (2026-12-31)
+
+## Umsetzung
+- Wie geplant. Für Kontrast und Struktur kam zusätzlich das Prüfwerkzeug axe-core zum Einsatz, außerhalb des Repos installiert.
+- Die Ladezeit lief über einen kleinen Vorschaltserver mit gzip, weil der lokale Server unkomprimiert ausliefert.
+- Der Build brauchte in der Factory Node 22 wie in der CI. Für Node 26 gibt es kein fertiges Binary von `better-sqlite3`.

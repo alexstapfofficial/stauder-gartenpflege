@@ -27,12 +27,6 @@ export default defineNuxtConfig({
     '/impressum': { prerender: true }
   },
 
-  // Der Server-Build braucht mit Sourcemaps mehr als 3 GB Arbeitsspeicher und
-  // bricht in kleineren Umgebungen ab.
-  sourcemap: {
-    server: false
-  },
-
   features: {
     inlineStyles: true
   },
@@ -70,6 +64,14 @@ export default defineNuxtConfig({
       { name: 'Fraunces', weights: [600], styles: ['normal'] },
       { name: 'Great Vibes', weights: [400], styles: ['normal'] }
     ]
+  },
+
+  // Ohne simple-icons (5 MB): Das einzige genutzte Logo steht in constants/icons.ts,
+  // und mit der Sammlung braucht der Build mehr als 3 GB Arbeitsspeicher.
+  icon: {
+    serverBundle: {
+      collections: ['lucide']
+    }
   },
 
   image: {

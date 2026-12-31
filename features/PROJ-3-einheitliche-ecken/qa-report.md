@@ -1,7 +1,7 @@
 # QA-Bericht: PROJ-3 Einheitliche, dezentere Ecken (#13)
 
 **Spec:** [spec.md](spec.md) · **Design:** [design.md](design.md)
-**Getestet am:** 2026-12-31 · **Commit:** `7d1a53e`
+**Getestet am:** 2026-12-31 · **Commit:** `7d1a53e`, erneut nach Entfernen des Logo-Stickers
 
 ## Ergebnis
 **Produktionsreif:** Ja
@@ -21,29 +21,29 @@ Gemessen bei 375, 768 und 1280 px, jeweils hell und dunkel.
 - ✅ AK-9: WhatsApp-Rückfrage 16 px, Buttons weiter rund
 - ✅ AK-10: Info-Boxen in der Datenschutzerklärung 16 px. Das Impressum enthält derzeit keine
 - ✅ AK-11: dieselben Werte in allen sechs Kombinationen
-- ✅ AK-12: Vorher/Nachher-Vergleich von Radius, Lage und Größe aller Elemente der Startseite: Nur die Flächen aus AK-1 bis AK-7 haben sich geändert
+- ✅ AK-12: Vorher/Nachher-Vergleich von Radius, Lage und Größe aller Elemente der Startseite (vor dem Entfernen des Stickers): Nur die Flächen aus AK-1 bis AK-7 haben sich geändert
 
 ## Edge Cases
 - ✅ EC-1: Porträt wächst mit, Radius bleibt, Gesicht vollständig sichtbar
-- ✅ EC-2: Logo-Sticker unverändert über der unteren rechten Ecke
+- ➖ EC-2: überholt. Der Logo-Sticker ist auf Wunsch vom 31.12.2026 (Kommentar in #13) entfernt, das Porträt hat dieselbe Größe und Lage wie vorher
 - ✅ EC-3: Hervorhebung bleibt innerhalb der Leistungskarte
-- ✅ EC-4: kein seitliches Scrollen, kein abgeschnittener Text. Der Logo-Sticker ragt bei 375 px wie bisher etwa 4 px über den Rand
+- ✅ EC-4: kein seitliches Scrollen, kein abgeschnittener Text. Der bisherige Überstand des Logo-Stickers bei 375 px entfällt
 
 ## Sicherheit
 - Keine Auffälligkeiten, nur Darstellung
 
 ## Automatisierte Tests
-- 35 von 35 Browsertests in Chromium grün, davon 12 neu (`tests/card-radius.test.cjs`)
+- 35 von 35 Browsertests in Chromium grün, davon 12 neu (`tests/card-radius.test.cjs`, prüft auch, dass der Sticker weg ist)
 
 ## Nicht getestet
 - Safari und Firefox
 
 ## Screenshots
-![Über mich, 1280 px: Porträt als Rechteck mit 16 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719235-ueber-mich-desktop.png?raw=true)
+![Über mich, 1280 px: Porträt mit 16 px, ohne Logo-Sticker](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798722517-ueber-mich-ohne-sticker-desktop.png?raw=true)
 ![Leistungskarte, 1280 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719239-leistungen-desktop.png?raw=true)
 ![Einzugsgebiet, 1280 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719244-region-desktop.png?raw=true)
 ![Vorher/Nachher, 1280 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719248-galerie-desktop.png?raw=true)
-![Über mich, 375 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719253-ueber-mich-mobil.png?raw=true)
+![Über mich, 375 px: Porträt mit 16 px, ohne Logo-Sticker](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798722523-ueber-mich-ohne-sticker-mobil.png?raw=true)
 ![Ablauf, 1280 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719257-ablauf-desktop.png?raw=true)
 ![Kontaktbereich, 1280 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719260-kontakt-desktop.png?raw=true)
 ![Hero, 1280 px: Bogen unverändert, untere Ecken 16 px](https://github.com/alexstapfofficial/stauder-gartenpflege/blob/factory-assets/screenshots/issue-13/1798719264-hero-desktop.png?raw=true)

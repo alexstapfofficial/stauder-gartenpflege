@@ -40,3 +40,4 @@ Nein, es ändert sich nur die Darstellung.
 - Wie geplant gebaut, keine Abweichungen. Der Wert steht als `--radius-card` in `main.css` und ist im Design-System beschrieben.
 - Auch die kleine Karte „Ohne Chemie“ nutzt jetzt den gemeinsamen Wert. Sichtbar ändert sich dort nichts.
 - Das Dialogfenster braucht eine eigene Schreibweise, damit der Standardradius von Nuxt UI sicher ersetzt wird. Der Grund steht im Design-System.
+- Der runde Logo-Sticker auf dem Porträt in „Über mich“ ist entfernt. Das wünschte der Auftraggeber nach dem ersten Bau (Kommentar in #13), es ersetzt EC-2 der Spec.

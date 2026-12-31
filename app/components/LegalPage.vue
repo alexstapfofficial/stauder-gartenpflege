@@ -8,7 +8,8 @@ defineProps<{
 </script>
 
 <template>
-  <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+  <!-- lg:max-w-136: höchstens 75 Zeichen je Zeile, siehe docs/design-system.md -->
+  <article class="hyphen-box mx-auto max-w-3xl lg:max-w-136 px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
     <NuxtLink
       to="/"
       class="eyebrow eyebrow-plain mb-7 transition-opacity hover:opacity-70"

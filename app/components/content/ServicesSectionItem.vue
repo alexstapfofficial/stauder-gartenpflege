@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-panel-line transition-colors duration-300 hover:bg-panel-accent/5 cursor-default">
+  <div class="hyphen-box group relative overflow-hidden py-7 px-5 sm:py-8 sm:px-7 border-b border-r border-panel-line transition-colors duration-300 hover:bg-panel-accent/5 cursor-default">
     <!-- Botanical corner: appears on hover -->
     <div
       class="bot-corner absolute -top-5 -right-5 w-20 h-24 text-panel-accent pointer-events-none"

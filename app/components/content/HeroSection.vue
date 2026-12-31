@@ -111,7 +111,7 @@
     <div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col gap-8 lg:grid lg:grid-cols-[1.2fr_1fr] lg:gap-x-16 lg:gap-y-0 lg:items-start">
         <!-- Heading (mobile: first, desktop: col-1 row-1) -->
-        <div class="order-1 lg:col-start-1 lg:row-start-1">
+        <div class="hyphen-box order-1 lg:col-start-1 lg:row-start-1">
           <div class="mb-6">
             <span class="eyebrow"><slot name="eyebrow" /></span>
           </div>
@@ -165,7 +165,7 @@
         </div>
 
         <!-- Body text (mobile: third, desktop: col-1 row-2) -->
-        <div class="order-3 lg:col-start-1 lg:row-start-2 pt-6 lg:pt-0">
+        <div class="hyphen-box order-3 lg:col-start-1 lg:row-start-2 pt-6 lg:pt-0">
           <em class="display text-5xl lg:text-6xl xl:text-7xl text-ink block mb-6">
             <slot name="headline-italic" />
           </em>

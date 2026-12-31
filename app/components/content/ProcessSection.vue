@@ -167,7 +167,7 @@
           <div>
             <span class="eyebrow eyebrow-sun"><slot name="eyebrow" /></span>
           </div>
-          <div>
+          <div class="hyphen-box">
             <h2 class="display text-4xl lg:text-5xl mb-5 text-band-ink">
               <slot name="headline" />
             </h2>

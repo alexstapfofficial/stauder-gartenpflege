@@ -13,6 +13,7 @@ export function useLogoIntroStart(run: () => void): void {
   }
 
   const isFirstLoad = useNuxtApp().isHydrating
+  let startTimer = 0
 
   /** Browser springt nach unten: kein Intro, es gilt weiter als nicht gelaufen. */
   function cancel(): void {
@@ -28,12 +29,16 @@ export function useLogoIntroStart(run: () => void): void {
     if (!isFirstLoad) window.scrollTo({ top: 0, behavior: 'instant' })
     window.addEventListener(SCROLL_RESTORED_EVENT, cancel, { once: true })
     setPhase('running')
-    run()
+    // Eigene Aufgabe: Das Messen des Layouts soll die Hydration nicht verlängern.
+    startTimer = window.setTimeout(() => {
+      if (phase.value === 'running') run()
+    })
   })
 
   // Wer mittendrin geht, hat das Intro gesehen; andere Seiten brauchen die
   // fertige Navigationsleiste.
   onBeforeUnmount(() => {
+    clearTimeout(startTimer)
     window.removeEventListener(SCROLL_RESTORED_EVENT, cancel)
     if (phase.value !== 'pending') setPhase('done')
   })

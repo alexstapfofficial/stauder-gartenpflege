@@ -35,3 +35,8 @@ Nein, es ändert sich nur die Darstellung.
 ## Decision Log
 - **Entscheidung:** eigener Name „Kartenradius“ | **Alternative:** vorhandene 16-px-Stufe an jeder Stelle eintragen | **Abwägung:** Der Name sagt, wofür der Wert gedacht ist, und lässt sich zentral ändern (2026-12-31)
 - **Entscheidung:** Nuxt-UI-Radien nicht global ändern | **Alternative:** globalen Radius anheben | **Abwägung:** Das würde auch Buttons und Menüs verändern, die laut Spec bleiben (2026-12-31)
+
+## Umsetzung
+- Wie geplant gebaut, keine Abweichungen. Der Wert steht als `--radius-card` in `main.css` und ist im Design-System beschrieben.
+- Auch die kleine Karte „Ohne Chemie“ nutzt jetzt den gemeinsamen Wert. Sichtbar ändert sich dort nichts.
+- Das Dialogfenster braucht eine eigene Schreibweise, damit der Standardradius von Nuxt UI sicher ersetzt wird. Der Grund steht im Design-System.

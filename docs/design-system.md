@@ -94,8 +94,15 @@ darunter Fließtext in Geist.
 
 ## Form und Raum
 
-- **Radien:** Karten `rounded-[40px]`, Kacheln und Bilder `rounded-xl`,
-  Buttons und Tags `rounded-full`. Der Footer hat oben `rounded-t-[40px]`.
+- **Radien:** Karten, Bilder, Dialoge und Info-Boxen haben einheitlich 16 px:
+  `rounded-card`, festgelegt als `--radius-card` in `main.css`. Der Footer
+  hat ihn nur oben (`rounded-t-card`). Buttons und Tags sind `rounded-full`.
+  - Einzige Ausnahme bei Bildern ist der Bogen im Hero-Porträt. Sein Radius
+    ist genau die halbe Bildbreite; größere Werte lassen den Browser auch
+    die unteren Ecken verkleinern.
+  - In `:ui` und `class` von Nuxt-UI-Komponenten `rounded-(--radius-card)`
+    schreiben. `rounded-card` kennt tailwind-merge nicht, dann bliebe der
+    Standardradius zusätzlich stehen.
 - **Sektionsrhythmus:** `py-16 lg:py-24` (64 / 96 px) für alle Sektionen. Der
   botanische Trenner bringt keinen eigenen Außenabstand mit, der Footer hält
   mit `mt-16 lg:mt-24` denselben Takt.

@@ -16,8 +16,8 @@
         <!-- Left: portrait -->
         <div class="relative">
           <div class="relative mx-auto lg:mx-0 max-w-sm lg:h-full">
-            <!-- Organic pill portrait -->
-            <div class="w-full aspect-4/5 lg:aspect-auto lg:h-full lg:min-h-100 overflow-hidden bg-line rounded-[200px_200px_24px_200px] shadow-md">
+            <!-- Portrait -->
+            <div class="w-full aspect-4/5 lg:aspect-auto lg:h-full lg:min-h-100 overflow-hidden bg-line rounded-card shadow-md">
               <NuxtImg
                 src="/img/fabian.webp"
                 alt="Fabian Stauder"

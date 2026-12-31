@@ -123,10 +123,10 @@
         <!-- Portrait (mobile: second, desktop: col-2 row-1+2) -->
         <div class="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 relative flex justify-center lg:justify-end">
           <div class="relative">
-            <!-- Pill/arch portrait shape -->
+            <!-- Arch portrait: top radius is exactly half the width. Anything larger
+                 makes the browser scale down all corners, including the bottom ones. -->
             <div
-              class="w-72 lg:w-80 overflow-hidden bg-line"
-              style="aspect-ratio: 3/4; border-radius: 220px 220px 24px 24px;"
+              class="w-72 lg:w-80 aspect-3/4 overflow-hidden bg-line rounded-t-[9rem] lg:rounded-t-[10rem] rounded-b-card"
             >
               <NuxtImg
                 src="/img/hero.webp"
@@ -153,7 +153,7 @@
 
             <!-- Float card top-right -->
             <div
-              class="absolute -top-4 -right-6 rounded-2xl p-4 shadow-lg hidden lg:block bg-cream border border-line"
+              class="absolute -top-4 -right-6 rounded-card p-4 shadow-lg hidden lg:block bg-cream border border-line"
               style="transform: rotate(3deg); max-width: 180px;"
             >
               <span class="font-mono text-[10px] uppercase tracking-widest text-muted block mb-1.5">Ohne Chemie</span>

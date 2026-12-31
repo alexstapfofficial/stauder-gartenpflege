@@ -10,7 +10,7 @@
 |---|---|---|---|
 | PROJ-1 | Einwilligung für Web-Analytics | Roadmap | |
 | PROJ-2 | Logo-Intro | Approved | features/PROJ-2-logo-intro/ |
-| PROJ-3 | Einheitliche, dezentere Ecken | Architected | features/PROJ-3-einheitliche-ecken/ |
+| PROJ-3 | Einheitliche, dezentere Ecken | In Progress | features/PROJ-3-einheitliche-ecken/ |
 
 ### PROJ-1 im Kern
 

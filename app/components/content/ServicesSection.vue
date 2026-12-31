@@ -144,8 +144,8 @@
         </div>
       </div>
 
-      <!-- Services card: green panel, large radius, padded like the design -->
-      <div class="bg-panel rounded-[40px] py-2 sm:py-4 px-2 sm:px-4">
+      <!-- Services card: green panel, card radius, padded like the design -->
+      <div class="bg-panel rounded-card py-2 sm:py-4 px-2 sm:px-4">
         <div class="services-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
           <slot name="items" />
         </div>

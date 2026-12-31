@@ -102,8 +102,8 @@ useLogoIntroStart(() => {
         aria-label="Nach unten scrollen"
         @click="scrollToContent"
       >
-        <UIcon
-          name="i-lucide-arrow-down"
+        <SiteIcon
+          name="arrow-down"
           class="arrow-icon w-6 h-6"
         />
       </button>

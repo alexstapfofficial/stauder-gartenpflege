@@ -66,6 +66,14 @@ export default defineNuxtConfig({
     ]
   },
 
+  // Ohne simple-icons (5 MB): Das einzige genutzte Logo steht in constants/icons.ts,
+  // und mit der Sammlung braucht der Build mehr als 3 GB Arbeitsspeicher.
+  icon: {
+    serverBundle: {
+      collections: ['lucide']
+    }
+  },
+
   image: {
     screens: {
       xs: 320,

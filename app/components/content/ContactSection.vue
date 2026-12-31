@@ -214,8 +214,8 @@ const props = withDefaults(defineProps<{
             :href="`tel:${props.phone.replace(/[\s·]/g, '')}`"
             class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors"
           >
-            <UIcon
-              name="i-lucide-phone"
+            <SiteIcon
+              name="phone"
               class="w-4 h-4 shrink-0"
             />
             {{ props.phone }}
@@ -224,15 +224,15 @@ const props = withDefaults(defineProps<{
             :href="`mailto:${props.email}`"
             class="flex items-center gap-2.5 text-footer-ink/80 hover:text-footer-ink transition-colors"
           >
-            <UIcon
-              name="i-lucide-mail"
+            <SiteIcon
+              name="mail"
               class="w-4 h-4 shrink-0"
             />
             {{ props.email }}
           </a>
           <span class="flex items-center gap-2.5 text-footer-ink/60">
-            <UIcon
-              name="i-lucide-map-pin"
+            <SiteIcon
+              name="map-pin"
               class="w-4 h-4 shrink-0"
             />
             Mönchberg · Spessart

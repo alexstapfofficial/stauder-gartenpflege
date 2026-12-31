@@ -36,11 +36,24 @@ function readToken(name: string): Rgb {
   return [r!, g!, b!]
 }
 
-function readGrowthMap(image: HTMLImageElement): GrowthMap | null {
+/** Eigene Aufgabe für den nächsten Schritt, damit Eingaben dazwischen Platz haben. */
+function nextTask(): Promise<void> {
+  return new Promise(resolve => setTimeout(resolve))
+}
+
+/**
+ * Liest die Wachstumskarte in Schritten: entpacken (abseits des Hauptthreads),
+ * Pixel auslesen, sortieren. Am Stück würde das die Seite spürbar blockieren.
+ */
+async function readGrowthMap(image: HTMLImageElement): Promise<GrowthMap | null> {
+  const bitmap = await createImageBitmap(image)
   const context = createContext(GROWTH_MAP_SIZE)
   if (!context) return null
-  context.drawImage(image, 0, 0)
-  return indexGrowthMap(context.getImageData(0, 0, GROWTH_MAP_SIZE, GROWTH_MAP_SIZE).data)
+  context.drawImage(bitmap, 0, 0)
+  bitmap.close()
+  const { data } = context.getImageData(0, 0, GROWTH_MAP_SIZE, GROWTH_MAP_SIZE)
+  await nextTask()
+  return indexGrowthMap(data)
 }
 
 /** Lässt das Logo anhand der Wachstumskarte auf einem Canvas wachsen. */
@@ -93,10 +106,15 @@ export function useLogoGrowth(canvas: Ref<HTMLCanvasElement | null>): LogoGrowth
     frame = requestAnimationFrame(tick)
   }
 
-  function grow(): void {
+  async function grow(): Promise<void> {
+    const source = image
+    if (!source) return
+    const read = await readGrowthMap(source).catch(() => null)
+    // Inzwischen verlassen oder zu spät: release() hat das Bild schon freigegeben.
+    if (image !== source) return
     clearTimeout(timeout)
-    map = image && readGrowthMap(image)
-    if (!map) return finish()
+    if (!read) return finish()
+    map = read
     pixels = new ImageData(GROWTH_MAP_SIZE, GROWTH_MAP_SIZE)
     lastFrame = performance.now()
     frame = requestAnimationFrame(tick)

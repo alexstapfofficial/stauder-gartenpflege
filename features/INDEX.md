@@ -11,6 +11,7 @@
 | PROJ-1 | Einwilligung für Web-Analytics | Roadmap | |
 | PROJ-2 | Logo-Intro | Approved | features/PROJ-2-logo-intro/ |
 | PROJ-3 | Einheitliche, dezentere Ecken | Approved | features/PROJ-3-einheitliche-ecken/ |
+| PROJ-4 | Impeccable-Audit der Website | Planned | features/PROJ-4-impeccable-audit/ |
 
 ### PROJ-1 im Kern
 
@@ -37,7 +38,7 @@ Risiko, weil die Seite live ist.
 
 ## Nächste freie ID
 
-`PROJ-4`
+`PROJ-5`
 
 ## Bestand (bereits gebaut, ohne ID)
 

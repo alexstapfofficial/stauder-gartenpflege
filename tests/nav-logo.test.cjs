@@ -12,6 +12,8 @@ const WHITE = [255, 255, 255]
 const VIEWPORTS = { desktop: { width: 1280, height: 800 }, mobil: { width: 375, height: 800 } }
 /** Mindestanzahl Pixel, ab der eine Farbe als sichtbar gilt (Logo: 96 × 96 px). */
 const MIN_PIXELS = 200
+/** Nach dem Intro rückt der Inhalt unter dem Logo noch kurz nach. */
+const CONTENT_SETTLES_MS = 800
 
 let browser
 
@@ -27,6 +29,10 @@ after(async () => {
 async function readLogo(colorScheme, viewport) {
   const page = await browser.newPage({ colorScheme, viewport })
   await page.goto(BASE_URL, { waitUntil: 'networkidle' })
+  // Das Logo sitzt erst in der Leiste, wenn das Intro durchgescrollt ist.
+  await page.mouse.wheel(0, viewport.height)
+  await page.waitForFunction(() => !document.documentElement.dataset.logoIntro)
+  await page.waitForTimeout(CONTENT_SETTLES_MS)
   const logo = page.getByRole('link', { name: LOGO_LINK })
   const png = (await logo.screenshot()).toString('base64')
   const result = await page.evaluate(async (data) => {

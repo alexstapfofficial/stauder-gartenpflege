@@ -40,7 +40,11 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
 <template>
   <UApp>
     <!-- Navigation -->
-    <header class="sticky top-0 z-50 backdrop-blur-sm bg-bg/90">
+    <!-- site-*: Haken für das Logo-Intro, siehe logo-intro.css -->
+    <header
+      class="site-header sticky top-0 z-50 backdrop-blur-sm bg-bg/90"
+      :data-menu-open="mobileMenuOpen || undefined"
+    >
       <!-- Bar row: anchors the centred badge and the interrupted hairline -->
       <div class="relative">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -117,7 +121,7 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
 
         <!-- Bottom hairline, interrupted where the semicircle attaches -->
         <div
-          class="absolute inset-x-0 bottom-0 flex"
+          class="site-hairline absolute inset-x-0 bottom-0 flex"
           aria-hidden="true"
         >
           <div class="flex-1 h-px bg-line" />
@@ -127,7 +131,7 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
 
         <!-- Semicircle: radius 64px, continues the hairline around the badge -->
         <div
-          class="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 w-32 h-16 rounded-b-full border border-t-0 border-line backdrop-blur-sm bg-bg/90"
+          class="site-cup pointer-events-none absolute left-1/2 top-full -translate-x-1/2 w-32 h-16 rounded-b-full border border-t-0 border-line backdrop-blur-sm bg-bg/90"
           aria-hidden="true"
         />
 
@@ -141,19 +145,10 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
         <!-- Logo: 96px, concentric with the semicircle -->
         <NuxtLink
           to="/"
-          class="absolute left-1/2 bottom-0 z-10 -translate-x-1/2 translate-y-1/2 w-24 h-24 rounded-full flex items-center justify-center"
+          class="site-logo absolute left-1/2 bottom-0 z-10 -translate-x-1/2 translate-y-1/2 w-24 h-24 rounded-full flex items-center justify-center"
           aria-label="Stauder Gartenpflege – zur Startseite"
         >
-          <img
-            src="/img/logo.svg"
-            alt="Stauder Gartenpflege"
-            class="w-full h-full object-contain dark:hidden"
-          >
-          <!-- Dark mode: the logo shape as a mask, filled with the gold accent -->
-          <span
-            class="hidden dark:block w-full h-full bg-sun mask-[url(/img/logo.svg)] mask-contain mask-center mask-no-repeat"
-            aria-hidden="true"
-          />
+          <LogoMark alt="Stauder Gartenpflege" />
         </NuxtLink>
       </div>
 

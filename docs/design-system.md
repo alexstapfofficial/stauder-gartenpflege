@@ -33,6 +33,7 @@ Markup** — immer `bg-bg`, `text-ink`, `border-line` und so weiter.
 | `accent-soft` | `#5b7a4b` | hellere Akzentvariante |
 | `accent-ink` | `#f4efe6` | Text **auf** Akzentflächen |
 | `sun` | `#d4a94a` | Goldakzent: Schrift nur auf Grün, auf Creme nur als Linie |
+| `logo` / `sprout` | wie `accent` / `panel-line`, dunkel `sun` / `accent` | Baumlogo und frische Triebe beim Wachsen (Logo-Intro) |
 | `band` / `band-ink` | `#2b382e` / `#f4efe6` | dunkelgrünes Band (Ablauf-Abschnitt) |
 | `panel` / `panel-ink` | `#2b382e` / `#f4efe6` | dunkelgrüne Leistungskarte und Text darauf |
 | `panel-muted` / `panel-line` | `#d8cfbd` / `#7f9a75` | Nummern bzw. Trennlinien und Tag-Rahmen auf der Karte |
@@ -123,6 +124,14 @@ Eigenbau, kein Nuxt-UI-Bestandteil: Leiste 64 px hoch, in der Mitte ein
 Leiste hängt. Logo und Halbkreis sind konzentrisch zur Unterkante der
 Leiste, daraus ergibt sich ringsum gleichmäßig 16 px Luft. Die Haarlinie
 unter der Leiste ist an der Ansatzstelle unterbrochen.
+
+Die Leiste bleibt beim Scrollen stehen. Dafür muss `body` bei `overflow-x: clip`
+bleiben (`hidden` hebt `sticky` auf). Sprungziele halten über
+`scroll-padding-top` Abstand.
+
+Beim ersten Besuch der Startseite wandert das Logo aus dem Intro in die Leiste.
+Die Regeln dazu stehen in `logo-intro.css`, Zeiten und Maße in
+`constants/logoIntro.ts`.
 
 Im Dunkelmodus ist das Logo einfarbig golden (`sun`): Das SVG dient als Maske
 über einer `bg-sun`-Fläche.

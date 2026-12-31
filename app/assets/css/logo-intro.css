@@ -1,0 +1,50 @@
+/* Logo-Intro der Startseite (PROJ-2).
+   data-logo-intro steht nur am <html>, solange das Intro da ist: running, docked
+   oder settled (siehe useLogoIntro.ts). Ohne das Attribut, also auch ohne
+   JavaScript, ist der Intro-Bereich weg und die Navigationsleiste fertig. */
+
+.logo-intro,
+.logo-intro-traveller {
+  display: none;
+}
+
+html[data-logo-intro] {
+  /* Die Scrollposition gleicht useLogoDocking.ts selbst aus. */
+  overflow-anchor: none;
+}
+
+html[data-logo-intro] .logo-intro {
+  display: block;
+}
+
+html[data-logo-intro="running"] .logo-intro-traveller,
+html[data-logo-intro="docked"] .logo-intro-traveller {
+  display: block;
+}
+
+/* Navigationsleiste: blendet ein, während das Logo unterwegs ist */
+html[data-logo-intro="running"] .site-header {
+  background-color: color-mix(in srgb, var(--color-bg) calc(var(--nav-reveal, 0) * 90%), transparent);
+  backdrop-filter: none;
+}
+
+html[data-logo-intro="running"] :is(.site-hairline, .site-cup) {
+  opacity: var(--nav-reveal, 0);
+}
+
+html[data-logo-intro="running"] .site-cup {
+  clip-path: inset(0 0 calc(100% - var(--nav-reveal, 0) * 100%) 0);
+}
+
+html:is([data-logo-intro="running"], [data-logo-intro="docked"]) .site-logo {
+  visibility: hidden;
+}
+
+/* Offenes Menü: deckende Leiste, und das große Logo bleibt dahinter */
+html[data-logo-intro="running"] .site-header[data-menu-open] {
+  background-color: var(--color-bg);
+}
+
+html[data-logo-intro="running"] .site-header[data-menu-open] ~ main .logo-intro-traveller {
+  z-index: 40;
+}

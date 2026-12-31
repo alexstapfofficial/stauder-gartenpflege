@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_HREF } from '~/constants/contact'
+import { CONTACT_HASH, MOBILE_MENU_ID, NAV_LINKS, NAV_LINKS_LEFT, NAV_LINKS_RIGHT } from '~/constants/navigation'
 
 useSeoMeta({
   title: 'Stauder Gartenpflege – Dein Garten. Meine Leidenschaft.',
@@ -18,21 +19,10 @@ useHead({
   ]
 })
 
-// Split around the centred logo badge; combined again for the mobile menu.
-const navLinksLeft = [
-  { label: 'Leistungen', href: '#leistungen' },
-  { label: 'Über mich', href: '#ueber-mich' },
-  { label: 'Ablauf', href: '#ablauf' }
-]
+const sectionLink = useSectionLink()
 
-const navLinksRight = [
-  { label: 'Galerie', href: '#galerie' },
-  { label: 'Einzugsgebiet', href: '#einzugsgebiet' }
-]
-
-const navLinks = [...navLinksLeft, ...navLinksRight]
-
-const mobileMenuOpen = ref(false)
+const menuToggle = ref<HTMLElement | null>(null)
+const { isOpen: menuOpen, toggle: toggleMenu, close: closeMenu } = useMobileMenu(menuToggle)
 
 const { open: openWhatsappDialog } = useWhatsappDialog()
 </script>
@@ -41,49 +31,102 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
   <UApp>
     <!-- Navigation -->
     <!-- site-*: Haken für das Logo-Intro, siehe logo-intro.css -->
+    <!-- Klicks in Leiste und Inhalt schließen das Menü. Kein Listener am
+         document: Safari auf iOS meldet dort Klicks auf freie Flächen nicht. -->
     <header
-      class="site-header sticky top-0 z-50 backdrop-blur-sm bg-bg/90"
-      :data-menu-open="mobileMenuOpen || undefined"
+      class="site-header sticky top-0 z-50 flex flex-col backdrop-blur-sm bg-bg/90"
+      :data-menu-open="menuOpen || undefined"
+      @click="closeMenu"
     >
+      <!-- Menu toggle and menu come first so that Tab leads from one straight
+           into the other; order-* puts the bar back on top. -->
+      <div class="lg:hidden absolute z-10 top-0 left-4 sm:left-6 h-16 flex items-center">
+        <button
+          ref="menuToggle"
+          type="button"
+          class="p-2 rounded-lg text-accent"
+          :aria-label="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
+          :aria-expanded="menuOpen"
+          :aria-controls="MOBILE_MENU_ID"
+          @click.stop="toggleMenu"
+        >
+          <UIcon
+            :name="menuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+            class="w-5 h-5"
+          />
+        </button>
+      </div>
+
+      <!-- Mobile menu: top padding clears the protruding badge, the entries
+           below it scroll when the screen is too low -->
+      <nav
+        v-if="menuOpen"
+        :id="MOBILE_MENU_ID"
+        aria-label="Hauptmenü"
+        class="lg:hidden order-2 flex flex-col max-h-[calc(100dvh-4rem)] pt-19 border-b border-line bg-bg"
+        @click.stop
+      >
+        <!-- tabindex: Firefox macht scrollbare Bereiche sonst zum Tab-Halt -->
+        <div
+          class="min-h-0 overflow-y-auto overscroll-contain px-4 pt-1 pb-4 flex flex-col gap-3"
+          tabindex="-1"
+        >
+          <NuxtLink
+            v-for="link in NAV_LINKS"
+            :key="link.hash"
+            :to="sectionLink(link.hash)"
+            class="text-sm font-medium py-2 text-ink-soft"
+            @click="closeMenu"
+          >
+            {{ link.label }}
+          </NuxtLink>
+          <div class="pt-2 border-t border-line flex flex-col gap-2">
+            <a
+              :href="PHONE_HREF"
+              class="text-sm font-medium text-ink-soft"
+            >
+              {{ PHONE_DISPLAY }}
+            </a>
+            <UButton
+              :to="sectionLink(CONTACT_HASH)"
+              size="sm"
+              class="w-fit font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
+              @click="closeMenu"
+            >
+              Anfragen
+            </UButton>
+          </div>
+        </div>
+      </nav>
+
       <!-- Bar row: anchors the centred badge and the interrupted hairline -->
-      <div class="relative">
+      <div class="relative order-1">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 h-16">
-            <!-- Left: nav links (desktop) / menu toggle (mobile) -->
+            <!-- Left: nav links (desktop); the menu toggle sits here on mobile -->
             <nav class="hidden lg:flex items-center gap-6">
               <NuxtLink
-                v-for="link in navLinksLeft"
-                :key="link.href"
-                :to="link.href"
+                v-for="link in NAV_LINKS_LEFT"
+                :key="link.hash"
+                :to="sectionLink(link.hash)"
                 class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
               >
                 {{ link.label }}
               </NuxtLink>
             </nav>
-            <button
-              class="lg:hidden justify-self-start p-2 rounded-lg text-accent"
-              :aria-label="mobileMenuOpen ? 'Menü schließen' : 'Menü öffnen'"
-              :aria-expanded="mobileMenuOpen"
-              @click="mobileMenuOpen = !mobileMenuOpen"
-            >
-              <UIcon
-                :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
-                class="w-5 h-5"
-              />
-            </button>
 
             <!-- Centre: reserves the badge width so both sides stay clear of it -->
             <div
-              class="w-32"
+              class="w-32 col-start-2"
               aria-hidden="true"
             />
 
             <!-- Right: remaining links, phone, CTA (desktop) / call button (mobile) -->
             <div class="hidden lg:flex items-center justify-end gap-6">
               <NuxtLink
-                v-for="link in navLinksRight"
-                :key="link.href"
-                :to="link.href"
+                v-for="link in NAV_LINKS_RIGHT"
+                :key="link.hash"
+                :to="sectionLink(link.hash)"
                 class="text-sm font-medium text-ink-soft transition-colors hover:text-accent"
               >
                 {{ link.label }}
@@ -95,7 +138,7 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
                 {{ PHONE_DISPLAY }}
               </a>
               <UButton
-                to="#kontakt"
+                :to="sectionLink(CONTACT_HASH)"
                 size="sm"
                 class="font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
               >
@@ -138,7 +181,10 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
         <!-- Theme toggle: hangs below the bar, flush with the content edge -->
         <div class="absolute inset-x-0 top-full pointer-events-none">
           <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex justify-end">
-            <ThemeToggle class="pointer-events-auto mt-3" />
+            <ThemeToggle
+              class="pointer-events-auto mt-3"
+              @click.stop
+            />
           </div>
         </div>
 
@@ -151,43 +197,9 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
           <LogoMark alt="Stauder Gartenpflege" />
         </NuxtLink>
       </div>
-
-      <!-- Mobile menu: top padding clears the protruding badge -->
-      <div
-        v-if="mobileMenuOpen"
-        class="lg:hidden border-b border-line bg-bg"
-      >
-        <div class="mx-auto max-w-6xl px-4 pt-20 pb-4 flex flex-col gap-3">
-          <NuxtLink
-            v-for="link in navLinks"
-            :key="link.href"
-            :to="link.href"
-            class="text-sm font-medium py-2 text-ink-soft"
-            @click="mobileMenuOpen = false"
-          >
-            {{ link.label }}
-          </NuxtLink>
-          <div class="pt-2 border-t border-line flex flex-col gap-2">
-            <a
-              :href="PHONE_HREF"
-              class="text-sm font-medium text-ink-soft"
-            >
-              {{ PHONE_DISPLAY }}
-            </a>
-            <UButton
-              to="#kontakt"
-              size="sm"
-              class="w-fit font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
-              @click="mobileMenuOpen = false"
-            >
-              Anfragen
-            </UButton>
-          </div>
-        </div>
-      </div>
     </header>
 
-    <UMain>
+    <UMain @click="closeMenu">
       <NuxtPage />
     </UMain>
 

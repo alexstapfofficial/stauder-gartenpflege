@@ -10,6 +10,7 @@
 |---|---|---|---|
 | PROJ-1 | Einwilligung für Web-Analytics | Roadmap | |
 | PROJ-2 | Logo-Intro | Approved | features/PROJ-2-logo-intro/ |
+| PROJ-3 | Einheitliche, dezentere Ecken | Planned | features/PROJ-3-einheitliche-ecken/ |
 
 ### PROJ-1 im Kern
 
@@ -36,7 +37,7 @@ Risiko, weil die Seite live ist.
 
 ## Nächste freie ID
 
-`PROJ-3`
+`PROJ-4`
 
 ## Bestand (bereits gebaut, ohne ID)
 

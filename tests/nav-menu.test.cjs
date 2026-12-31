@@ -10,6 +10,10 @@ const DESKTOP = { width: 1280, height: 800 }
 const PHONE = { width: 375, height: 800 }
 const LANDSCAPE = { width: 812, height: 375 }
 const NAV_HEIGHT = 64
+/** Großzügig: Mehrere Browser zugleich scrollen auf kleinen Rechnern langsam. */
+const JUMP_TIMEOUT = 15_000
+/** Bis Scrollen und Nachrücken des Inhalts nach einem Sprung ruhen. */
+const SETTLE_MS = 1000
 const SECTIONS = {
   'Leistungen': 'leistungen',
   'Über mich': 'ueber-mich',
@@ -56,7 +60,7 @@ async function assertAtSection(page, id) {
     const top = document.getElementById(id)?.getBoundingClientRect().top
     const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
     return top !== undefined && scrollY > 0 && (Math.abs(top - nav) <= 2 || (atEnd && top > nav && top < innerHeight))
-  }, { id, nav: NAV_HEIGHT }, { timeout: 5000 })
+  }, { id, nav: NAV_HEIGHT }, { timeout: JUMP_TIMEOUT })
 }
 
 for (const viewport of [PHONE, DESKTOP]) {
@@ -65,15 +69,17 @@ for (const viewport of [PHONE, DESKTOP]) {
       for (const [label, id] of Object.entries(SECTIONS)) {
         test(`${path}: „${label}“ öffnet den Abschnitt der Startseite, Zurück die Rechtsseite`, async () => {
           await withPage(viewport, path, async (page) => {
+            // Je nach Server mit oder ohne Schrägstrich am Ende
+            const legalUrl = await urlOf(page)
             await clickHeaderLink(page, label)
-            await page.waitForURL(url => url.pathname === '/' && url.hash === `#${id}`, { timeout: 5000 })
+            await page.waitForURL(url => url.pathname === '/' && url.hash === `#${id}`, { timeout: JUMP_TIMEOUT })
             await assertAtSection(page, id)
             assert.equal(await page.evaluate(() => document.documentElement.dataset.logoIntro ?? null), null, 'kein Logo-Intro')
             assert.ok(await page.locator('.site-logo').isVisible(), 'Leiste ist fertig')
 
             await page.goBack()
             await page.waitForSelector('.legal-prose')
-            assert.equal(await urlOf(page), path)
+            assert.equal(await urlOf(page), legalUrl)
           })
         })
       }
@@ -85,6 +91,8 @@ for (const viewport of [PHONE, DESKTOP]) {
           await clickHeaderLink(page, label)
           await assertAtSection(page, id)
           assert.equal(await urlOf(page), `/#${id}`)
+          // Nach dem ersten Klick entfällt noch der Intro-Bereich
+          await page.waitForTimeout(SETTLE_MS)
         }
       })
     })

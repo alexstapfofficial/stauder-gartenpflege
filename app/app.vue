@@ -40,20 +40,22 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
     >
       <!-- Menu toggle and menu come first so that Tab leads from one straight
            into the other; order-* puts the bar back on top. -->
-      <button
-        ref="menuToggle"
-        type="button"
-        class="lg:hidden absolute z-10 top-8 left-4 sm:left-6 -translate-y-1/2 p-2 rounded-lg text-accent"
-        :aria-label="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
-        :aria-expanded="menuOpen"
-        :aria-controls="MOBILE_MENU_ID"
-        @click.stop="toggleMenu"
-      >
-        <UIcon
-          :name="menuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
-          class="w-5 h-5"
-        />
-      </button>
+      <div class="lg:hidden absolute z-10 top-0 left-4 sm:left-6 h-16 flex items-center">
+        <button
+          ref="menuToggle"
+          type="button"
+          class="p-2 rounded-lg text-accent"
+          :aria-label="menuOpen ? 'Menü schließen' : 'Menü öffnen'"
+          :aria-expanded="menuOpen"
+          :aria-controls="MOBILE_MENU_ID"
+          @click.stop="toggleMenu"
+        >
+          <UIcon
+            :name="menuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+            class="w-5 h-5"
+          />
+        </button>
+      </div>
 
       <!-- Mobile menu: top padding clears the protruding badge, the entries
            below it scroll when the screen is too low -->

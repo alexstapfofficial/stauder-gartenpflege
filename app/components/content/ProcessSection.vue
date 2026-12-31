@@ -9,7 +9,7 @@
     class="py-16 lg:py-24"
   >
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div class="relative bg-band overflow-hidden rounded-[40px] px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
+      <div class="relative bg-band overflow-hidden rounded-card px-6 py-14 sm:px-10 lg:px-16 lg:py-20">
         <!-- Botanical: vine top-right -->
         <div
           class="pointer-events-none absolute top-5 right-10 w-36 h-44 text-band-ink opacity-20 rotate-12"

@@ -121,7 +121,7 @@ defineProps<{
 .legal-prose :deep(ul.glossary) {
   font-size: 14px;
   background: var(--color-bg-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   padding: 1.1rem 1.1rem 1.1rem 2rem;
 }
 

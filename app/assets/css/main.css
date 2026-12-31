@@ -17,6 +17,9 @@
   --font-signature: 'Great Vibes', cursive;
   --font-mono: 'Geist Mono', ui-monospace, monospace;
 
+  /* Ein Radius für alle Karten und Bilder: rounded-card, rounded-t-card, … */
+  --radius-card: 1rem;
+
   --color-bg: #f4efe6;
   --color-bg-soft: #ebe4d6;
   --color-ink: #1d2a22;

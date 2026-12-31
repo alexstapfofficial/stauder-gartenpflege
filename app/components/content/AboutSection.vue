@@ -15,9 +15,9 @@
       <div class="grid lg:grid-cols-[5fr_7fr] gap-14 lg:gap-20 items-stretch">
         <!-- Left: portrait -->
         <div class="relative">
-          <div class="relative mx-auto lg:mx-0 max-w-sm lg:h-full">
-            <!-- Organic pill portrait -->
-            <div class="w-full aspect-4/5 lg:aspect-auto lg:h-full lg:min-h-100 overflow-hidden bg-line rounded-[200px_200px_24px_200px] shadow-md">
+          <div class="mx-auto lg:mx-0 max-w-sm lg:h-full">
+            <!-- Portrait -->
+            <div class="w-full aspect-4/5 lg:aspect-auto lg:h-full lg:min-h-100 overflow-hidden bg-line rounded-card shadow-md">
               <NuxtImg
                 src="/img/fabian.webp"
                 alt="Fabian Stauder"
@@ -29,17 +29,6 @@
                 class="w-full h-full object-cover"
                 loading="lazy"
               />
-            </div>
-
-            <!-- Circular logo sticker -->
-            <div class="absolute -bottom-5 -right-5 lg:-right-8 w-28 h-28 rounded-full bg-paper border border-line shadow-md flex items-center justify-center p-3 overflow-hidden">
-              <img
-                src="/img/logo.svg"
-                alt=""
-                class="w-full h-full object-contain"
-                aria-hidden="true"
-                loading="lazy"
-              >
             </div>
           </div>
         </div>

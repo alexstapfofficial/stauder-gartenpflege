@@ -64,7 +64,7 @@ function startDrag() {
   <div
     ref="item"
     data-gallery-item
-    class="group relative aspect-4/5 rounded-xl overflow-hidden select-none bg-line"
+    class="group relative aspect-4/5 rounded-card overflow-hidden select-none bg-line"
   >
     <!-- After image: base layer, visible right of the divider ("Nachher" label) -->
     <NuxtImg

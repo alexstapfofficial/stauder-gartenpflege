@@ -12,7 +12,8 @@ const { isOpen, close } = useWhatsappDialog()
     description="Du verlässt diese Seite und kannst mir direkt in WhatsApp schreiben."
     :close="false"
     :ui="{
-      content: 'max-w-sm bg-bg ring-line divide-y-0',
+      // Variablen-Schreibweise, damit tailwind-merge das rounded-lg von Nuxt UI ersetzt
+      content: 'max-w-sm rounded-(--radius-card) bg-bg ring-line divide-y-0',
       title: 'text-lg text-ink',
       description: 'text-ink-soft',
       footer: 'justify-end gap-3 pt-0 sm:pt-0'

@@ -42,6 +42,7 @@ for (const width of [375, 768, 1280]) {
       assert.deepEqual(await readRadii(page.locator('#leistungen .bg-panel')), [CARD], 'AK-1')
       assert.deepEqual(await readRadii(page.locator('#ablauf .bg-band')), [CARD], 'AK-2')
       assert.deepEqual(await readRadii(imageFrame('fabian.webp')), [CARD], 'AK-3')
+      assert.equal(await page.locator('#ueber-mich img').count(), 1, 'Porträt ohne Logo-Sticker')
       assert.deepEqual(await readRadii(imageFrame('map.webp')), [CARD], 'AK-4')
 
       const gallery = await readRadii(page.locator('[data-gallery-item]'))

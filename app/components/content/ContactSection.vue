@@ -200,15 +200,15 @@ const props = withDefaults(defineProps<{
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
       <!-- Contact column -->
       <div class="max-w-xl">
-        <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-footer-ink/60 mb-4">
+        <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-footer-ink/60 mb-4">
           <slot name="eyebrow" />
-        </h4>
-        <div
+        </div>
+        <h2
           class="display text-[44px] mb-6"
           style="line-height: 1.05;"
         >
           <slot name="heading" />
-        </div>
+        </h2>
         <div class="flex flex-col gap-2.5 text-[15px]">
           <a
             :href="`tel:${props.phone.replace(/[\s·]/g, '')}`"
@@ -241,7 +241,7 @@ const props = withDefaults(defineProps<{
       </div>
 
       <!-- Bottom bar -->
-      <div class="mt-18 pt-6 border-t border-footer-ink/20 flex flex-col sm:flex-row justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-footer-ink/55">
+      <div class="mt-18 pt-6 border-t border-footer-ink/20 flex flex-col sm:flex-row justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-footer-ink/60">
         <span>© {{ new Date().getFullYear() }} Stauder Gartenpflege</span>
         <span class="flex items-center gap-2">
           <NuxtLink

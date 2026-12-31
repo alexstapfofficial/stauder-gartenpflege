@@ -75,10 +75,15 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* Sprungziele halten Abstand zur stehenden Navigationsleiste (h-16) */
   scroll-padding-top: 4rem;
   overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

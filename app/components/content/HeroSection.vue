@@ -145,7 +145,7 @@
 
             <!-- Badge bottom-left -->
             <div class="absolute -bottom-5 left-6 flex items-center gap-2.5 rounded-full px-4 py-2.5 shadow-lg bg-cream border border-line">
-              <span class="w-2 h-2 rounded-full bg-[#4caf50] animate-pulse shrink-0" />
+              <span class="w-2 h-2 rounded-full bg-accent-soft motion-safe:animate-pulse shrink-0" />
               <span class="font-mono text-[11px] uppercase tracking-wider text-ink">
                 <slot name="badge" />
               </span>
@@ -240,15 +240,25 @@
   display: block;
 }
 .botanical.sway {
+  transform: rotate(var(--rot, 0deg));
   animation: sway 7s ease-in-out infinite;
   transform-origin: bottom center;
 }
 .botanical.sway-slow {
+  transform: rotate(var(--rot, 0deg));
   animation: sway 12s ease-in-out infinite;
   transform-origin: bottom center;
 }
 @keyframes sway {
   0%, 100% { transform: rotate(var(--rot, 0deg)); }
   50%       { transform: rotate(calc(var(--rot, 0deg) + 3deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .botanical.sway,
+  .botanical.sway-slow {
+    animation: none;
+  }
 }
 </style>

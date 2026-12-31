@@ -183,7 +183,8 @@ export function useLogoDocking(
 
   function scrollToContent(): void {
     const top = section.value?.nextElementSibling?.getBoundingClientRect().top ?? 0
-    window.scrollTo({ top: window.scrollY + top - NAV_HEIGHT, behavior: 'smooth' })
+    // Weich oder sofort entscheidet scroll-behavior in main.css (reduzierte Bewegung)
+    window.scrollTo({ top: window.scrollY + top - NAV_HEIGHT, behavior: 'auto' })
   }
 
   watch(grown, settle)

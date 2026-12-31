@@ -186,6 +186,12 @@ useLogoIntroStart(() => {
   50% { transform: translateY(7px); }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .arrow-icon {
+    animation: none;
+  }
+}
+
 @media (min-width: 1024px) and (max-height: 760px) {
   .tagline {
     margin: 6px 0 16px;

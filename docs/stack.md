@@ -87,5 +87,3 @@ pnpm typecheck        # nuxt typecheck
 - **Zwei Lockfiles.** `pnpm-lock.yaml` und `package-lock.json` liegen beide
   im Repo und sind derzeit konsistent mit `package.json`. `packageManager`
   weist auf pnpm; `package-lock.json` ist Altlast und könnte weg.
-- **`app/components/AppLogo.vue` und `TemplateMenu.vue`** werden nirgends
-  referenziert.

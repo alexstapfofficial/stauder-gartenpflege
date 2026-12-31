@@ -93,7 +93,8 @@ test('ohne Einstellung: Animationen laufen, Sprünge scrollen weich', async () =
     assert.ok(running.includes(part), `${part} läuft nicht`)
   }
   // Das Intro fällt nach dem Durchscrollen weg und ändert die Endposition,
-  // deshalb zählt nur, dass der Weg über Zwischenschritte führt.
+  // deshalb zählt nur, dass der Weg über Zwischenschritte führt. Ein sofortiger
+  // Sprung kennt nur Start und Ziel; mehr zu verlangen, hinge an der Bildrate.
   const steps = await page.evaluate(async (target) => {
     const positions = new Set([scrollY])
     addEventListener('scroll', () => positions.add(scrollY))
@@ -101,7 +102,7 @@ test('ohne Einstellung: Animationen laufen, Sprünge scrollen weich', async () =
     await new Promise(resolve => setTimeout(resolve, 1500))
     return positions.size
   }, `[aria-label="${ARROW}"]`)
-  assert.ok(steps > 4, `springt statt zu scrollen (${steps} Positionen)`)
+  assert.ok(steps > 2, `springt statt zu scrollen (${steps} Positionen)`)
   await page.close()
 })
 

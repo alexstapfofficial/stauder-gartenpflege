@@ -187,9 +187,8 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
       </div>
     </header>
 
-    <UMain>
-      <NuxtPage />
-    </UMain>
+    <!-- <main> setzen die Seiten selbst, damit der Footer der Startseite daneben liegen kann -->
+    <NuxtPage />
 
     <WhatsappDialog />
   </UApp>

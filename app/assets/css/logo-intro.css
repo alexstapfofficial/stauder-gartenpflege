@@ -45,6 +45,6 @@ html[data-logo-intro="running"] .site-header[data-menu-open] {
   background-color: var(--color-bg);
 }
 
-html[data-logo-intro="running"] .site-header[data-menu-open] ~ main .logo-intro-traveller {
+html[data-logo-intro="running"] .site-header[data-menu-open] ~ * .logo-intro-traveller {
   z-index: 40;
 }

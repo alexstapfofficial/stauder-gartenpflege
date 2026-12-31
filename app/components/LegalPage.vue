@@ -8,27 +8,29 @@ defineProps<{
 </script>
 
 <template>
-  <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-    <NuxtLink
-      to="/"
-      class="eyebrow eyebrow-plain mb-7 transition-opacity hover:opacity-70"
-    >
-      Zurück zur Startseite
-    </NuxtLink>
+  <UMain>
+    <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+      <NuxtLink
+        to="/"
+        class="eyebrow eyebrow-plain mb-7 transition-opacity hover:opacity-70"
+      >
+        Zurück zur Startseite
+      </NuxtLink>
 
-    <h1 class="display text-4xl lg:text-5xl text-ink mb-10">
-      {{ page.title }}
-    </h1>
+      <h1 class="display text-4xl lg:text-5xl text-ink mb-10">
+        {{ page.title }}
+      </h1>
 
-    <div class="legal-prose">
-      <!-- :prose="false" keeps the generated markup as authored; Nuxt UI's
-           Prose components would restyle headings and drop their classes. -->
-      <ContentRenderer
-        :value="page"
-        :prose="false"
-      />
-    </div>
-  </article>
+      <div class="legal-prose">
+        <!-- :prose="false" keeps the generated markup as authored; Nuxt UI's
+             Prose components would restyle headings and drop their classes. -->
+        <ContentRenderer
+          :value="page"
+          :prose="false"
+        />
+      </div>
+    </article>
+  </UMain>
 </template>
 
 <style scoped>

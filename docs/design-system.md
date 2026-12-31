@@ -103,6 +103,8 @@ darunter Fließtext in Geist.
   - In `:ui` und `class` von Nuxt-UI-Komponenten `rounded-(--radius-card)`
     schreiben. `rounded-card` kennt tailwind-merge nicht, dann bliebe der
     Standardradius zusätzlich stehen.
+- **Tastaturfokus:** Gefüllte und Ghost-Buttons zeigen denselben Rahmen
+  (2 px, 2 px Abstand, `primary`). Für Ghost-Buttons steht er in `app.config.ts`.
 - **Sektionsrhythmus:** `py-16 lg:py-24` (64 / 96 px) für alle Sektionen. Der
   botanische Trenner bringt keinen eigenen Außenabstand mit, der Footer hält
   mit `mt-16 lg:mt-24` denselben Takt.

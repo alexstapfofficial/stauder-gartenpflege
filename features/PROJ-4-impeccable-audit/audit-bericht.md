@@ -4,7 +4,7 @@
 
 ## Gesamturteil
 
-**12 von 20 Punkten: Akzeptabel, mit deutlichem Verbesserungsbedarf.** Die Anfrage per WhatsApp, Telefon und E-Mail funktioniert auf der Startseite. Auf Impressum und Datenschutz führen dagegen fast alle Menüpunkte ins Leere, auch „Anfragen“. Der Vorher/Nachher-Regler ist ohne Maus oder Finger nicht bedienbar.
+**12 von 20 Punkten: Akzeptabel, mit deutlichem Verbesserungsbedarf.** Die Anfrage per WhatsApp, Telefon und E-Mail funktioniert auf der Startseite. Auf Impressum und Datenschutz führen dagegen alle Menüpunkte ins Leere, auch „Anfragen“. Der Vorher/Nachher-Regler ist ohne Maus oder Finger nicht bedienbar.
 
 | Bereich | Punkte (0–4) | Wichtigster Befund |
 |---|---|---|
@@ -36,7 +36,7 @@ Kontraste gelten nach WCAG 2.2 AA: 4,5 für normalen Text, 3 für großen Text u
 - **Bereich:** Umsetzung
 - **Fundstelle:** `app/app.vue:23–30` (Menüpunkte), `:98` und `:178` („Anfragen“). Betrifft Desktop-Leiste und mobiles Menü.
 - **Auswirkung:** Wer auf einer Rechtsseite „Anfragen“ oder „Leistungen“ antippt, sieht keine Reaktion. Ein Erstkontakt kann so verloren gehen, und Erstkontakte sind laut `docs/PRD.md` das einzige Ziel der Seite.
-- **Beleg:** `/impressum` öffnen, „Anfragen“ anklicken. Die Adresse wird zu `/impressum#kontakt`, die Seite bleibt stehen, ein Ziel `#kontakt` gibt es dort nicht. Bei 1280 und 375 px mit „Leistungen“, „Galerie“ und „Anfragen“ gleich. ![Impressum nach Klick auf Anfragen](belege/impressum-nach-anfragen.png)
+- **Beleg:** `/impressum` öffnen, „Anfragen“ anklicken. Die Adresse wird zu `/impressum#kontakt`, die Seite bleibt stehen, ein Ziel `#kontakt` gibt es dort nicht. Alle sechs Links verhalten sich so, auf beiden Rechtsseiten, bei 375 und 1280 px. ![Impressum nach Klick auf Anfragen](belege/impressum-nach-anfragen.png)
 - **Empfehlung:** Die Links auf die Startseite richten, also `/#leistungen`, `/#kontakt` und so weiter.
 
 #### P1-2: Vorher/Nachher-Regler ist nicht per Tastatur bedienbar
@@ -173,7 +173,7 @@ Kontraste gelten nach WCAG 2.2 AA: 4,5 für normalen Text, 3 für großen Text u
 
 | Besonderheit | Ergebnis | Was geprüft wurde |
 |---|---|---|
-| Logo-Intro | ✅ ohne Fund | Vier Größen (375 × 812, 768 × 1024, 1280 × 800, 812 × 375). „Termin anfragen“ liegt überall im Bild. Nach dem Scrollen sitzt das Logo mit 96 px in der Leiste. Kontrast mindestens 6,7 (hell) und 9,9 (dunkel). Bei reduzierter Bewegung läuft es nicht |
+| Logo-Intro | ✅ ohne Fund | Vier Größen (375 × 812, 768 × 1024, 1280 × 800, 812 × 375). „Termin anfragen“ liegt überall im Bild. Nach dem Scrollen sitzt das Logo mit 96 px in der Leiste. Kontrast mindestens 6,7 (hell) und 9,9 (dunkel), gemessen bei 1280 px. Bei reduzierter Bewegung läuft es nicht |
 | Vorher/Nachher-Regler | ❌ P1-2, P2-1, P2-2 | Maus, simulierte Berührung, Tastatur. Der Wischeffekt beim Scrollen läuft mobil sauber von 100 auf 0 %. Ziehen mit dem Finger funktioniert, die Seite scrollt dabei nicht mit |
 | Mobiles Menü | ⚠️ P1-1, P2-4, P3-1 | Öffnet mit Tippen und Enter und meldet seinen Zustand. Auf der Startseite führt der Link zum Abschnitt und schließt das Menü |
 | Farbschalter | ✅ ohne Fund | Wechselt per Tastatur, bleibt nach Neuladen und auf den Rechtsseiten erhalten, meldet den aktiven Zustand. Fokus sichtbar |
@@ -207,7 +207,7 @@ Geprüft wurde der Produktions-Build auf einem lokalen Server, in Chromium ohne 
 | Impressum | hell ✅ dunkel ✅ | hell ✅ dunkel ✅ | hell ✅ dunkel ✅ |
 | Datenschutz | hell ✅ dunkel ✅ | hell ✅ dunkel ✅ | hell ✅ dunkel ✅ |
 
-✅ heißt geprüft, nicht fehlerfrei. In allen 18 Durchgängen: kein seitliches Scrollen und keine Fehler in der Konsole außer den zwei Vercel-Skripten, die es nur auf der Live-Seite gibt. Das Ziehen am Regler lief zusätzlich in Firefox und WebKit.
+✅ heißt geprüft, nicht fehlerfrei. In allen 18 Durchgängen: kein seitliches Scrollen und keine Fehler in der Konsole außer den zwei Vercel-Skripten, die es nur auf der Live-Seite gibt. Die Durchgänge der Startseite liefen ohne Intro (Aufruf mit Sprungmarke), das Intro wurde getrennt geprüft: 375 und 1280 px hell, 768 px und Querformat dunkel. Das Ziehen am Regler lief zusätzlich in Firefox und WebKit.
 
 ### Ladezeit
 

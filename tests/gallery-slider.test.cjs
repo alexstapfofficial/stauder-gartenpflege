@@ -21,6 +21,22 @@ after(async () => {
   await browser?.close()
 })
 
+/** Wartet, bis das weiche Scrollen zum Sprungziel beendet ist. */
+function scrollSettled(page) {
+  return page.evaluate(() => new Promise((resolve) => {
+    const quietFrames = 30
+    let last = -1
+    let quiet = 0
+    const check = () => {
+      quiet = scrollY > 0 && scrollY === last ? quiet + 1 : 0
+      last = scrollY
+      if (quiet >= quietFrames) resolve()
+      else requestAnimationFrame(check)
+    }
+    check()
+  }))
+}
+
 /** Öffnet die Startseite und wartet, bis die Kacheln bedienbar sind. */
 async function withPage(options, run) {
   const context = await browser.newContext(options)
@@ -31,6 +47,7 @@ async function withPage(options, run) {
     // Mit Sprungziel startet die Seite ohne Logo-Intro, das sonst das Scrollen übernimmt.
     await page.goto(`${BASE_URL}/#galerie`, { waitUntil: 'load' })
     await page.waitForFunction(() => window.useNuxtApp?.().isHydrating === false)
+    await scrollSettled(page)
     await run(page, context)
   } finally {
     await context.close()

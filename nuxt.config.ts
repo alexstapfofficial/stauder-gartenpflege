@@ -27,6 +27,12 @@ export default defineNuxtConfig({
     '/impressum': { prerender: true }
   },
 
+  // Der Server-Build braucht mit Sourcemaps mehr als 3 GB Arbeitsspeicher und
+  // bricht in kleineren Umgebungen ab.
+  sourcemap: {
+    server: false
+  },
+
   features: {
     inlineStyles: true
   },

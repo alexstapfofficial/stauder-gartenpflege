@@ -137,6 +137,24 @@ body {
   font-variation-settings: "SOFT" 50, "WONK" 0, "opsz" 144;
   letter-spacing: -0.02em;
   line-height: 0.98;
+  /* Notlösung für Browser ohne deutsche Silbentrennung, sonst siehe unten */
+  overflow-wrap: break-word;
+}
+
+/* Bei großer Grundschrift passen lange Wörter nicht mehr in die Zeile. Der
+   Elternblock (hyphen-box) misst sich in rem: Er wird also „schmal“, wenn die
+   Schrift wächst. Bei 100 % bleiben die Umbrüche der Überschriften unberührt.
+   18rem ist der Inhalt eines 320 px breiten Handys bei 100 %. */
+.hyphen-box {
+  container: hyphen-box / inline-size;
+}
+
+@container hyphen-box (width < 18rem) {
+  .display {
+    hyphens: auto;
+    /* Nur lange Wörter trennen, und nie weniger als drei Buchstaben */
+    hyphenate-limit-chars: 10 3 3;
+  }
 }
 
 .display em {

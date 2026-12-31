@@ -90,6 +90,10 @@ Das wiederkehrende Muster einer Sektion: Monospace-Eyebrow in Versalien,
 darunter eine Serifen-Überschrift mit **einem** kursiven Wort in Fraunces,
 darunter Fließtext in Geist.
 
+Große Überschriften (`display`) mit langen Wörtern brauchen `hyphen-box` am
+Elternblock. Dann trennen sie sich bei vergrößerter Grundschrift mit
+Trennstrich, statt abgeschnitten zu werden.
+
 `font-display: swap` — Text ist sofort lesbar, auch bevor die Schrift da ist.
 
 ## Form und Raum
@@ -111,6 +115,8 @@ darunter Fließtext in Geist.
 - **Zeilenhöhe:** Fließtext `leading-relaxed` an der umgebenden Komponente.
   Absätze aus Nuxt Content erben sie (`app.config.ts`).
 - **Inhaltsbreite:** `mx-auto max-w-6xl px-4 sm:px-6 lg:px-8`.
+- **Rechtstexte:** ab `lg` nur `max-w-136`, damit keine Zeile mehr als
+  75 Zeichen hat.
 - **Breakpoint „mobil":** unter **1024 px** (`lg`). Gilt einheitlich für den
   Scroll-Wipe in der Galerie und für den WhatsApp-CTA im Hero.
 - **Bilder:** Galerie-Kacheln `aspect-4/5`. Vorher-Nachher-Paare müssen

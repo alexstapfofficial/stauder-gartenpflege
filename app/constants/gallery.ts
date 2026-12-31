@@ -13,3 +13,6 @@ export const GALLERY_WIPE_END = 0.45
 export const GALLERY_SLIDER_MIN = 0
 export const GALLERY_SLIDER_MAX = 100
 export const GALLERY_SLIDER_DEFAULT = 50
+
+/** Distance in percent an arrow key moves the divider. */
+export const GALLERY_SLIDER_STEP = 5

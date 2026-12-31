@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import {
-  GALLERY_SLIDER_DEFAULT,
-  GALLERY_SLIDER_MAX,
-  GALLERY_SLIDER_MIN
-} from '~/constants/gallery'
+import { GALLERY_SLIDER_MAX, GALLERY_SLIDER_MIN } from '~/constants/gallery'
 
 withDefaults(defineProps<{
   title: string
@@ -17,54 +13,16 @@ withDefaults(defineProps<{
 })
 
 const item = ref<HTMLElement | null>(null)
-const { progress, enabled, release } = useScrollWipe(item)
-
-// Scroll drives the divider on phones; dragging takes over for good.
-// Travel runs 0→100, the divider the other way: it starts on "Vorher" and
-// wipes across to "Nachher" as the tile rises through the viewport.
-const manual = ref(GALLERY_SLIDER_DEFAULT)
-const sliderValue = computed(() =>
-  enabled.value ? GALLERY_SLIDER_MAX - progress.value : manual.value
-)
-
-function positionFrom(event: MouseEvent | TouchEvent, container: HTMLElement): number {
-  const rect = container.getBoundingClientRect()
-  const clientX = 'touches' in event ? (event.touches[0]?.clientX ?? 0) : event.clientX
-  const ratio = (clientX - rect.left) / rect.width
-  return Math.min(GALLERY_SLIDER_MAX, Math.max(GALLERY_SLIDER_MIN, ratio * GALLERY_SLIDER_MAX))
-}
-
-function startDrag() {
-  const container = item.value
-  if (!container) return
-
-  // Keep the divider where it is, then stop listening to scroll for this tile.
-  manual.value = sliderValue.value
-  release()
-
-  const onMove = (moveEvent: MouseEvent | TouchEvent) => {
-    manual.value = positionFrom(moveEvent, container)
-  }
-
-  const onUp = () => {
-    window.removeEventListener('mousemove', onMove)
-    window.removeEventListener('touchmove', onMove)
-    window.removeEventListener('mouseup', onUp)
-    window.removeEventListener('touchend', onUp)
-  }
-
-  window.addEventListener('mousemove', onMove)
-  window.addEventListener('touchmove', onMove)
-  window.addEventListener('mouseup', onUp)
-  window.addEventListener('touchend', onUp)
-}
+const { value, startDrag, drag, endDrag, jumpTo, onKeydown } = useCompareSlider(item)
 </script>
 
 <template>
   <div
     ref="item"
     data-gallery-item
-    class="group relative aspect-4/5 rounded-card overflow-hidden select-none bg-line"
+    class="group relative aspect-4/5 rounded-card overflow-hidden select-none bg-line has-[[role=slider]:focus-visible]:outline-3 has-[[role=slider]:focus-visible]:outline-offset-3 has-[[role=slider]:focus-visible]:outline-accent"
+    @click="jumpTo"
+    @dragstart.prevent
   >
     <!-- After image: base layer, visible right of the divider ("Nachher" label) -->
     <NuxtImg
@@ -82,7 +40,7 @@ function startDrag() {
     <!-- Before image: clipped to the left of the divider ("Vorher" label) -->
     <div
       class="absolute inset-0 overflow-hidden"
-      :style="{ clipPath: `inset(0 ${100 - sliderValue}% 0 0)` }"
+      :style="{ clipPath: `inset(0 ${100 - value}% 0 0)` }"
     >
       <NuxtImg
         :src="beforeSrc"
@@ -97,12 +55,24 @@ function startDrag() {
       />
     </div>
 
-    <!-- Divider -->
+    <!-- Divider: the focus ring sits on the tile, the line may be at its edge -->
     <div
-      class="absolute inset-y-0 w-0.5 cursor-ew-resize z-10"
-      :style="{ left: `${sliderValue}%`, backgroundColor: 'var(--color-cream)' }"
-      @mousedown="startDrag"
-      @touchstart.prevent="startDrag"
+      role="slider"
+      tabindex="0"
+      :aria-label="`Vorher-Nachher-Regler: ${title}`"
+      aria-orientation="horizontal"
+      :aria-valuemin="GALLERY_SLIDER_MIN"
+      :aria-valuemax="GALLERY_SLIDER_MAX"
+      :aria-valuenow="Math.round(value)"
+      :aria-valuetext="`${Math.round(value)} % Vorher`"
+      class="absolute inset-y-0 w-0.5 cursor-ew-resize z-10 touch-none outline-none pointer-fine:before:absolute pointer-fine:before:inset-y-0 pointer-fine:before:-inset-x-2"
+      :style="{ left: `${value}%`, backgroundColor: 'var(--color-cream)' }"
+      @pointerdown="startDrag"
+      @pointermove="drag"
+      @pointerup="endDrag"
+      @pointercancel="endDrag"
+      @lostpointercapture="endDrag"
+      @keydown="onKeydown"
     >
       <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-cream">
         <UIcon
@@ -112,29 +82,26 @@ function startDrag() {
       </div>
     </div>
 
-    <!-- Labels -->
-    <div class="absolute top-3 left-3 z-10">
+    <!-- Labels and caption let the pointer through to the divider and image -->
+    <div class="absolute top-3 left-3 z-10 pointer-events-none">
       <span class="text-xs font-medium px-2 py-1 rounded-md bg-scrim/80 text-scrim-ink">
         Vorher
       </span>
     </div>
-    <div class="absolute top-3 right-3 z-10">
+    <div class="absolute top-3 right-3 z-10 pointer-events-none">
       <span class="text-xs font-medium px-2 py-1 rounded-md bg-accent/80 text-accent-ink">
         Nachher
       </span>
     </div>
 
-    <!-- Caption -->
-    <div
-      class="absolute bottom-0 inset-x-0 p-4 z-10"
-      style="background: linear-gradient(to top, color-mix(in oklab, var(--color-scrim) 80%, transparent) 0%, transparent 100%);"
-    >
+    <!-- Caption: the scrim fades in above the text and is constant behind it (contrast 4.5) -->
+    <div class="absolute bottom-0 inset-x-0 px-4 pb-4 pt-10 z-10 pointer-events-none bg-linear-to-b from-transparent to-scrim/75 to-[2.5rem]">
       <p class="text-sm font-semibold font-display text-scrim-ink">
         {{ title }}
       </p>
       <p
         v-if="location"
-        class="text-xs text-scrim-ink/70"
+        class="text-xs text-scrim-ink/85"
       >
         {{ location }}
       </p>

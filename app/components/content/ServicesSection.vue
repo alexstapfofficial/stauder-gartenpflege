@@ -167,12 +167,19 @@
   display: block;
 }
 .botanical.sway {
+  transform: rotate(var(--rot, 0deg));
   animation: sway 7s ease-in-out infinite;
   transform-origin: bottom center;
 }
 @keyframes sway {
   0%, 100% { transform: rotate(var(--rot, 0deg)); }
   50% { transform: rotate(calc(var(--rot, 0deg) + 3deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botanical.sway {
+    animation: none;
+  }
 }
 
 /* ── Border removal: mobile (1 col) ── */

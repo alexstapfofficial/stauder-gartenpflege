@@ -13,6 +13,8 @@ useSeoMeta({
   title: page.value?.title,
   description: page.value?.description
 })
+
+await useSectionJumpFonts()
 </script>
 
 <template>

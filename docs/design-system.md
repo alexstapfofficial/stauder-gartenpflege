@@ -136,6 +136,14 @@ Die Leiste bleibt beim Scrollen stehen. Dafür muss `body` bei `overflow-x: clip
 bleiben (`hidden` hebt `sticky` auf). Sprungziele halten über
 `scroll-padding-top` Abstand.
 
+Die Abschnitte stehen in `constants/navigation.ts`. Links dorthin gehen in
+Bausteinen, die auf allen Seiten erscheinen, über `useSectionLink()`, damit sie
+auch von Impressum und Datenschutz zur Startseite führen.
+
+Das mobile Menü ist höchstens so hoch wie der Bildschirm und scrollt bei
+Platzmangel in sich. Im Quelltext stehen Menüsymbol und Menü vor der Leiste,
+damit Tab direkt vom Symbol in das Menü führt.
+
 Beim ersten Besuch der Startseite wandert das Logo aus dem Intro in die Leiste.
 Die Regeln dazu stehen in `logo-intro.css`, Zeiten und Maße in
 `constants/logoIntro.ts`.

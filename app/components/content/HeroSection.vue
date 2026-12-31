@@ -128,6 +128,8 @@
             <div
               class="w-72 lg:w-80 aspect-3/4 overflow-hidden bg-line rounded-t-[9rem] lg:rounded-t-[10rem] rounded-b-card"
             >
+              <!-- densities statt sizes: Mit sizes fehlt dem Vorladen das srcset,
+                   der Browser lädt dann zusätzlich immer die große Fassung. -->
               <NuxtImg
                 src="/img/hero.webp"
                 alt="Fabian Stauder – Gartenpflege Spessart"
@@ -135,7 +137,7 @@
                 quality="70"
                 width="320"
                 height="427"
-                sizes="(min-width: 1024px) 320px, 288px"
+                densities="x1 x2"
                 class="w-full h-full object-cover"
                 loading="eager"
                 fetchpriority="high"
@@ -177,15 +179,12 @@
             <AppointmentCta>
               <slot name="cta-primary" />
             </AppointmentCta>
-            <UButton
+            <PillLink
               to="#leistungen"
-              size="lg"
-              variant="ghost"
-              style="color: var(--color-accent); border: 1.5px solid var(--color-accent);"
-              class="hover:bg-accent/8 transition-colors font-medium px-6 rounded-full"
+              variant="outline"
             >
               <slot name="cta-secondary" />
-            </UButton>
+            </PillLink>
           </div>
 
           <div class="flex flex-wrap gap-7 border-t border-line pt-7 mt-12">

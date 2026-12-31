@@ -5,32 +5,24 @@
  */
 import { WHATSAPP_HREF } from '~/constants/contact'
 
-// Geteilt von den beiden Varianten, damit sie nicht auseinanderlaufen.
-const CTA_STYLE = 'background-color: var(--color-accent); color: var(--color-accent-ink);'
-const CTA_CLASS = 'hover:opacity-90 transition-opacity font-medium px-6 rounded-full'
-
 const { open: openWhatsappDialog } = useWhatsappDialog()
 </script>
 
 <template>
-  <UButton
+  <PillLink
     :to="WHATSAPP_HREF"
     target="_blank"
     rel="noopener noreferrer"
-    size="lg"
-    :style="CTA_STYLE"
-    :class="`lg:hidden ${CTA_CLASS}`"
+    class="lg:hidden"
     aria-haspopup="dialog"
     @click.prevent="openWhatsappDialog"
   >
     <slot>Termin anfragen</slot>
-  </UButton>
-  <UButton
+  </PillLink>
+  <PillLink
     to="#kontakt"
-    size="lg"
-    :style="CTA_STYLE"
-    :class="`hidden lg:inline-flex ${CTA_CLASS}`"
+    class="max-lg:hidden"
   >
     <slot>Termin anfragen</slot>
-  </UButton>
+  </PillLink>
 </template>

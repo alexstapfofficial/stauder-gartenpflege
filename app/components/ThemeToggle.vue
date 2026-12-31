@@ -7,8 +7,8 @@
 const colorMode = useColorMode()
 
 const MODES = [
-  { value: 'light', icon: 'i-lucide-sun', label: 'Helles Design' },
-  { value: 'dark', icon: 'i-lucide-moon', label: 'Dunkles Design' }
+  { value: 'light', icon: 'sun', label: 'Helles Design' },
+  { value: 'dark', icon: 'moon', label: 'Dunkles Design' }
 ] as const
 
 function select(value: string): void {
@@ -37,7 +37,7 @@ function select(value: string): void {
           : 'text-muted hover:text-ink'"
         @click="select(mode.value)"
       >
-        <UIcon
+        <SiteIcon
           :name="mode.icon"
           class="w-4 h-4"
         />

@@ -46,6 +46,12 @@ statt auf einen Pack zu verweisen.
 - **Tailwind v4, nicht v3.** Kein `@apply` in scoped styles ohne
   `@reference`. Farben ausschließlich über die Tokens in
   `app/assets/css/main.css` (`bg-bg`, `text-ink`, `border-line`, …).
+- **Auf der Startseite kein `UApp`, `UButton`, `UIcon`.** Sie bringen
+  Varianten-Logik, Overlays und Icon-Laufzeit schon beim Laden mit (#22).
+  Stattdessen `PillLink`, `SiteIcon` (Zeichnungen in `constants/icons.ts`)
+  und die eigenen `ProseP`/`ProseEm`. Nuxt UI steckt nur noch in der
+  WhatsApp-Rückfrage, die `WhatsappDialogLoader` beim ersten Klick lädt.
+  Wer Toasts oder Tooltips braucht, muss `UApp` wieder einsetzen.
 - **Nuxt UI überschreibt Hover-Klassen.** Eigene Farben auf `UButton`
   brauchen `hover:` und `active:` explizit, sonst gewinnt tailwind-merge
   mit `hover:bg-primary/75`.

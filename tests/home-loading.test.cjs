@@ -8,8 +8,8 @@ const { chromium } = require('playwright')
 const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3000'
 const MOBILE = { width: 375, height: 812 }
 const DESKTOP = { width: 1280, height: 800 }
-/** Skript beim Laden, unkomprimiert. Vor der Korrektur (#22) waren es rund 520 KB. */
-const MAX_SCRIPT_KB = 400
+/** Skript beim Laden, unkomprimiert. Vor der Korrektur (#22) waren es 479 KB. */
+const MAX_SCRIPT_KB = 380
 const DIALOG_TITLE = 'Weiter zu WhatsApp?'
 
 let browser
@@ -81,5 +81,5 @@ test('Lädt die Rückfrage nicht, führt der Klick direkt zu WhatsApp', async ()
   await page.route('**/_nuxt/**', route => route.abort())
   await page.route('https://wa.me/**', route => route.fulfill({ body: 'WhatsApp' }))
   await page.getByRole('link', { name: 'Termin anfragen' }).first().click()
-  await page.waitForURL('https://wa.me/**')
+  await page.waitForURL('https://wa.me/**', { timeout: 5000 })
 })

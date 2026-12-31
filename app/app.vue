@@ -38,7 +38,9 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
 </script>
 
 <template>
-  <UApp>
+  <!-- Bewusst ohne UApp: Toasts, Tooltips und programmatische Overlays nutzt die
+       Seite nicht, ihr Code würde aber auf jeder Seite mitgeladen. -->
+  <div>
     <!-- Navigation -->
     <!-- site-*: Haken für das Logo-Intro, siehe logo-intro.css -->
     <header
@@ -66,8 +68,8 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
               :aria-expanded="mobileMenuOpen"
               @click="mobileMenuOpen = !mobileMenuOpen"
             >
-              <UIcon
-                :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'"
+              <SiteIcon
+                :name="mobileMenuOpen ? 'x' : 'menu'"
                 class="w-5 h-5"
               />
             </button>
@@ -94,13 +96,12 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
               >
                 {{ PHONE_DISPLAY }}
               </a>
-              <UButton
+              <PillLink
                 to="#kontakt"
                 size="sm"
-                class="font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
               >
                 Anfragen
-              </UButton>
+              </PillLink>
             </div>
             <a
               :href="WHATSAPP_HREF"
@@ -111,8 +112,8 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
               aria-haspopup="dialog"
               @click.prevent="openWhatsappDialog"
             >
-              <UIcon
-                name="i-simple-icons-whatsapp"
+              <SiteIcon
+                name="whatsapp"
                 class="w-5 h-5"
               />
             </a>
@@ -174,23 +175,23 @@ const { open: openWhatsappDialog } = useWhatsappDialog()
             >
               {{ PHONE_DISPLAY }}
             </a>
-            <UButton
+            <PillLink
               to="#kontakt"
               size="sm"
-              class="w-fit font-medium rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
+              class="w-fit"
               @click="mobileMenuOpen = false"
             >
               Anfragen
-            </UButton>
+            </PillLink>
           </div>
         </div>
       </div>
     </header>
 
-    <UMain>
+    <main class="min-h-[calc(100vh-var(--ui-header-height))]">
       <NuxtPage />
-    </UMain>
+    </main>
 
-    <WhatsappDialog />
-  </UApp>
+    <WhatsappDialogLoader />
+  </div>
 </template>

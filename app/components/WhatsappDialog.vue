@@ -35,10 +35,15 @@ const { isOpen, close } = useWhatsappDialog()
         target="_blank"
         rel="noopener noreferrer"
         size="lg"
-        icon="i-simple-icons-whatsapp"
         class="font-medium px-5 rounded-full bg-accent hover:bg-accent active:bg-accent text-accent-ink hover:opacity-90 transition-opacity"
         @click="close"
       >
+        <template #leading>
+          <SiteIcon
+            name="whatsapp"
+            class="shrink-0 size-5"
+          />
+        </template>
         Bestätigen
       </UButton>
     </template>

@@ -105,8 +105,8 @@ function startDrag() {
       @touchstart.prevent="startDrag"
     >
       <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-cream">
-        <UIcon
-          name="i-lucide-chevrons-left-right"
+        <SiteIcon
+          name="chevrons-left-right"
           class="w-4 h-4 text-accent"
         />
       </div>
